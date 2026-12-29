@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}댓글 수정 | IMPERIUM CREW{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap narrow">
+  <a class="back" href="{% url 'blog:post_detail' comment.post.pk %}">글로 돌아가기</a>
+  <h1 class="section-title">댓글 수정</h1>
+  <form method="post" class="form">{% csrf_token %}
+    <div class="field"><label for="id_content">댓글 내용</label>{{ form.content }}{{ form.content.errors }}</div>
+    <button class="btn" type="submit">수정 완료</button>
+  </form>
+</div></section>
+{% endblock %}

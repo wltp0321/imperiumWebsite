@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}작업 로그 - IMPERIUM CREW{% endblock %}
+{% block description %}임페리움 크루의 작업 로그와 비하인드{% endblock %}
+{% block content %}
+<header class="head"><div class="wrap narrow" data-stagger>
+  <h1>{% site_text "log_title" "작업 로그" %}</h1>
+  <p>{% site_text "log_subtitle" "만드는 과정과 비하인드를 기록합니다." %}</p>
+  {% if user.is_staff %}<div class="actions"><a class="btn" href="{% url 'worklog:create' %}">기록 남기기</a></div>{% endif %}
+</div></header>
+<section class="section"><div class="wrap narrow">
+  <nav class="filters" aria-label="종류">
+    <a href="{% url 'worklog:list' %}"{% if not kind %} aria-current="true"{% endif %}>전체</a>
+    {% for key, label in kinds %}<a href="?kind={{ key }}"{% if kind == key %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  {% if logs %}<ol class="timeline" style="list-style:none">
+    {% for log in logs %}
+    <li class="{{ log.kind }}" data-anim>
+      <div class="meta"><time datetime="{{ log.date|date:'c' }}">{{ log.date|date:"Y. n. j." }}</time><span>{{ log.get_kind_display }}</span>
+        {% if log.project %}<a href="{% url 'projects:detail' log.project.pk %}">{{ log.project.name }}</a>{% endif %}
+        {% if not log.is_published %}<span class="tag">비공개</span>{% endif %}</div>
+      <h2><a href="{{ log.get_absolute_url }}">{{ log.title }}</a></h2>
+      <p>{{ log|excerpt:180 }}</p>
+      {% if log.cover_url %}<a class="shotline" href="{{ log.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ log.cover_url }}" alt="" loading="lazy"></a>{% endif %}
+      {% if user.is_staff %}<div class="staff-row edit-only"><a href="{% url 'worklog:edit' log.pk %}">수정</a><a class="danger" href="{% url 'worklog:delete' log.pk %}">삭제</a></div>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>{% else %}<p class="empty">아직 남긴 기록이 없습니다.</p>{% endif %}
+  {% if logs.has_other_pages %}{% include "_partials/pager.html" with objects=logs %}{% endif %}
+</div></section>
+{% endblock %}

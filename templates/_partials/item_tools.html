@@ -1,0 +1,6 @@
+{# 관리자용 항목 버튼. quick.js(수정·삭제)와 sortable.js(순서)가 동작을 담당: key(관리 이름), obj, name #}
+{% if user.is_staff %}<div class="links item-tools edit-only">
+  {% include "_partials/handle.html" %}
+  <button type="button" data-quick="{% url 'studio:quick_edit' key obj.pk %}" aria-label="{{ name }} 수정">수정</button>
+  <button type="button" class="danger" data-remove="{% url 'studio:delete' key obj.pk %}" data-name="{{ name }}" aria-label="{{ name }} 삭제">삭제</button>
+</div>{% endif %}

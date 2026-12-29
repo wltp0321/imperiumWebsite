@@ -1,0 +1,11 @@
+<div class="menu-row" data-id="{{ item.pk }}" data-kind="{{ item.kind }}">
+  <div class="line">
+    {% include "_partials/handle.html" with name=item.text %}
+    <input type="text" value="{{ item.text }}" maxlength="50" aria-label="{{ item.text }} 메뉴 이름">
+    <small>{{ item.get_kind_display }}</small>
+    {% if item.kind != 'folder' and folders %}<select data-place aria-label="{{ item.text }} 위치" class="input" style="width:auto;min-height:40px;padding:4px 8px;font-size:15px"><option value="">맨 위 메뉴</option>{% for f in folders %}<option value="{{ f.pk }}">{{ f.text }} 폴더</option>{% endfor %}</select>{% endif %}
+    <label><input type="checkbox"{% if item.is_visible %} checked{% endif %} aria-label="{{ item.text }} 표시"> 표시</label>
+    {% if item.kind != 'builtin' %}<button class="text-btn" type="button" style="color:var(--red)" data-remove-item="{% if item.kind == 'folder' %}폴더를 삭제할까요? 안에 있던 메뉴는 맨 위 메뉴로 나옵니다.{% elif item.kind == 'page' %}메뉴에서 뺄까요? 페이지는 지워지지 않습니다.{% else %}이 링크를 메뉴에서 삭제할까요?{% endif %}">{% if item.kind == 'page' %}메뉴에서 빼기{% else %}삭제{% endif %}</button>{% endif %}
+  </div>
+  {% if item.kind == 'folder' %}<div class="menu-kids" data-group="menu" data-nested="1">{% for kid in item.kids %}{% include "cms/studio/_menu_row.html" with item=kid %}{% endfor %}</div>{% endif %}
+</div>

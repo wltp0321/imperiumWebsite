@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}팀원 소개 - IMPERIUM CREW{% endblock %}
+{% block description %}임페리움 크루의 팀원을 소개하는 페이지{% endblock %}
+
+{% block content %}
+<header class="head"><div class="wrap" data-stagger>
+  <h1>{% site_text "crew_title" "팀원 소개" %}</h1>
+  <p>{% site_text "crew_subtitle" "임페리움 크루의 팀원들을 소개합니다." %}</p>
+  {% if user.is_staff %}<div class="actions edit-only"><a class="btn" href="{% url 'about_crewones:add_crew' %}">팀원 추가</a></div>{% endif %}
+</div></header>
+<section class="section"><div class="wrap"><div class="people"{% if user.is_staff %} data-sort="{% url 'studio:reorder' 'crew' %}"{% endif %}>
+  {% for crew in crews %}
+  <article class="person" data-anim="zoom" data-id="{{ crew.pk }}">
+    {% if crew.image %}<img class="photo" src="{{ crew.image.url }}" alt="{{ crew.name }}" loading="lazy">{% else %}<div class="photo" aria-hidden="true">{{ crew.name|slice:":1" }}</div>{% endif %}
+    <h2{% editable "crew" crew "name" %}>{{ crew.name }}</h2>{% if not crew.is_published %}<span class="tag">비공개</span>{% endif %}
+    {% if crew.position or user.is_staff %}<h3{% editable "crew" crew "position" %}>{{ crew.position }}</h3>{% endif %}
+    {% if crew.description or user.is_staff %}<p class="pre"{% editable "crew" crew "description" %}>{{ crew.description }}</p>{% endif %}
+    {% if user.is_staff %}<div class="staff-row edit-only">
+      {% include "_partials/handle.html" with name=crew.name %}
+      <a href="{% url 'about_crewones:edit_crew' crew.pk %}">수정</a>
+      <a class="danger" href="{% url 'about_crewones:delete_crew' crew.pk %}">삭제</a>
+    </div>{% endif %}
+  </article>
+  {% empty %}<p class="empty">아직 등록된 팀원이 없습니다.</p>
+  {% endfor %}
+</div></div></section>
+{% endblock %}

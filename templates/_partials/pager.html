@@ -1,0 +1,5 @@
+<nav class="pager" aria-label="페이지 이동">
+  {% if objects.has_previous %}<a href="{% querystring p=objects.previous_page_number %}">이전</a>{% endif %}
+  <span>{{ objects.number }} / {{ objects.paginator.num_pages }}</span>
+  {% if objects.has_next %}<a href="{% querystring p=objects.next_page_number %}">다음</a>{% endif %}
+</nav>

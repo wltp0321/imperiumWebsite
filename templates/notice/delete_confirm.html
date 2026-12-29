@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}공지 삭제 | IMPERIUM CREW{% endblock %}
+{% block content %}{% url 'notice:list' as back %}{% include "_partials/confirm.html" with heading="공지 삭제" text="정말 이 공지를 삭제하시겠습니까?" quote=notice.title cancel_url=back %}{% endblock %}

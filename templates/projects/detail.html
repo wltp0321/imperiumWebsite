@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}프로젝트 상세 - {{ project.name }}{% endblock %}
+{% block content %}
+<header class="head"><div class="wrap narrow" data-stagger>
+  <a class="back" href="{% url 'projects:list' %}">프로젝트 목록</a>
+  <h1>{{ project.name }}</h1>
+</div></header>
+<section class="section"><div class="wrap narrow">
+  <dl class="spec spec-text">
+    <div data-anim><dt>상태</dt><dd>{% include "projects/_status.html" %}</dd></div>
+    <div data-anim><dt>설명</dt><dd class="pre">{{ project.description|default:"설명이 없습니다." }}</dd></div>
+    {% if project.github_repo %}<div data-anim><dt>GitHub</dt><dd><a href="https://github.com/{{ project.github_repo }}" target="_blank" rel="noopener">{{ project.github_repo }}</a></dd></div>{% endif %}
+    {% if project.detail_url %}<div data-anim><dt>링크</dt><dd><a href="{{ project.detail_url }}" target="_blank" rel="noopener">{{ project.detail_url }}</a></dd></div>{% endif %}
+  </dl>
+  {% if logs %}<div class="near">
+    <h2>작업 로그</h2>
+    <ul>{% for log in logs %}<li><a href="{{ log.get_absolute_url }}"><span>{{ log.title }}{% if not log.is_published %} <small class="tag">비공개</small>{% endif %}</span><time>{{ log.date|date:"Y.m.d" }}</time></a></li>{% endfor %}</ul>
+  </div>{% endif %}
+  {% if user.is_staff %}<div class="links edit-only" style="margin-top:24px">
+    <a href="{% url 'projects:edit' project.id %}">수정</a>
+    <a class="danger" href="{% url 'projects:delete' project.id %}">삭제</a>
+  </div>{% endif %}
+</div></section>
+{% endblock %}

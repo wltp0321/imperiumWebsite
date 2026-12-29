@@ -1,0 +1,82 @@
+{% load static cms_tags %}<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}IMPERIUM Crew - 임페리움 크루{% endblock %}</title>
+  <meta name="description" content="{% block description %}임페리움 크루 공식 커뮤니티 사이트{% endblock %}">
+  <link rel="icon" href="{% static 'asset/img/logo/icon.png' %}">
+  <link rel="stylesheet" href="{% static 'site/site.css' %}?v={{ ASSET_VERSION }}">
+  <link rel="stylesheet" href="{% static 'site/motion.css' %}?v={{ ASSET_VERSION }}">
+  <script>
+    // 첫 화면이 그려지기 전에 움직임 사용 여부를 결정. motion.js 가 실패하면 3초 뒤 꺼서 내용이 숨지 않게 함
+    (() => {
+      const root = document.documentElement;
+      let saved = null;
+      try { saved = localStorage.getItem('motion'); } catch { }
+      if (saved ? saved === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
+      setTimeout(() => window.motion || root.classList.remove('motion'), 3000);
+      for (const name of ['pagereveal', 'pageswap'])
+        addEventListener(name, e => { if (!root.classList.contains('motion')) e.viewTransition?.skipTransition(); });
+    })();
+  </script>
+  {% block extra_css %}{% endblock %}
+</head>
+{# data-* 값은 site.js / writer.js 가 사용. 업로드 주소는 관리자에게만 제공 #}
+<body{% if user.is_authenticated %} data-csrf="{{ csrf_token }}"{% endif %}{% if user.is_staff %} data-upload-url="{% url 'studio:upload' %}" class="has-staffbar"{% endif %}>
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="{% url 'main' %}">IMPERIUM Crew</a>
+      <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+      <nav class="nav-links" id="menu" aria-label="주 메뉴">
+        {# 순서·폴더는 관리 > 상단 메뉴에서 바꿈 #}
+        {% for node in site_menu %}{% if node.folder %}
+          <details class="nav-more"><summary>{{ node.label }}</summary><div>
+            {% for child in node.children %}{% include "_partials/nav_node.html" with node=child %}{% endfor %}
+          </div></details>
+        {% else %}{% include "_partials/nav_node.html" %}{% endif %}{% endfor %}
+        {# 화면이 좁아 다 보이지 않으면 site.js 가 뒤쪽 칸을 여기로 옮김 #}
+        <details class="nav-more" data-overflow hidden><summary>더보기</summary><div></div></details>
+        {% if user.is_authenticated %}
+          {% url 'dm:inbox' as dm_url %}<a href="{{ dm_url }}"{% if dm_url in request.path %} aria-current="page"{% endif %}>메시지<span class="badge" data-unread aria-label="읽지 않은 메시지 {{ unread_messages }}개"{% if not unread_messages %} hidden{% endif %}>{{ unread_messages }}</span></a>
+          {% include "_partials/nav_link.html" with view="account:detail" label="내 계정" %}
+        {% else %}
+          {% include "_partials/nav_link.html" with view="account:login" label="로그인" %}
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">{% block content %}{% endblock %}</main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>{% site_text "footer_copyright" "© 2025 임페리움 크루" %}</p>
+      <p>{% site_text "footer_note" "IMPERIUM Crew 커뮤니티 서버" %}</p>
+      <button class="motion-toggle" type="button" hidden>움직임 끄기</button>
+    </div>
+  </footer>
+
+  <div class="toasts" role="status" aria-live="polite">
+    {% for message in messages %}<div class="toast{% if message.level_tag == 'error' %} error{% endif %}">{{ message }}</div>{% endfor %}
+  </div>
+
+  {% if user.is_staff %}{% block staffbar %}
+  <div class="staffbar">
+    <button type="button" data-edit-toggle aria-pressed="false" hidden>수정 모드</button>
+    <a href="{% url 'studio:dashboard' %}">관리</a>
+  </div>
+  {% endblock %}{% endif %}
+
+  <script src="{% static 'site/site.js' %}?v={{ ASSET_VERSION }}"></script>
+  <script src="{% static 'site/motion.js' %}?v={{ ASSET_VERSION }}"></script>
+  {% if user.is_staff %}
+  <script src="{% static 'site/tools.js' %}?v={{ ASSET_VERSION }}"></script>
+  <script src="{% static 'site/sortable.js' %}?v={{ ASSET_VERSION }}"></script>
+  <script src="{% static 'site/quick.js' %}?v={{ ASSET_VERSION }}"></script>
+  {% endif %}
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

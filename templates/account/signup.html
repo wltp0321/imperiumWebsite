@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}회원가입 - IMPERIUM CREW{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap tiny" data-stagger>
+  <h1 class="section-title" style="text-align:center;margin-bottom:12px">회원가입</h1>
+  <p class="muted" style="text-align:center;margin-bottom:32px">IMPERIUM CREW 웹사이트에 새롭게 가입하시고 다양한 서버 활동을 즐겨보세요.</p>
+  <form id="signupForm" method="POST" action="{% url 'account:signup' %}" class="form">{% csrf_token %}
+    {% include "account/form_errors.html" %}
+    <div class="field"><label for="username">ID</label><input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" required value="{{ form.username.value|default_if_none:'' }}"></div>
+    <div class="field"><label for="email">이메일</label><input id="email" name="email" type="email" autocomplete="email" required value="{{ form.email.value|default_if_none:'' }}"></div>
+    <div class="field"><label for="nickname">별명 <span class="muted" style="font-weight:400">(선택)</span></label><input id="nickname" name="nickname" type="text" maxlength="20" autocomplete="nickname" value="{{ form.nickname.value|default_if_none:'' }}"><div class="help">{{ form.nickname.help_text }}</div></div>
+    <div class="field"><label for="status">상태 메시지 <span class="muted" style="font-weight:400">(선택)</span></label><input id="status" name="status" type="text" maxlength="80" value="{{ form.status.value|default_if_none:'' }}"></div>
+    <div class="field"><label for="password1">비밀번호</label><input id="password1" name="password1" type="password" autocomplete="new-password" required></div>
+    <div class="field"><label for="password2">비밀번호 확인</label><input id="password2" name="password2" type="password" autocomplete="new-password" required></div>
+    <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
+    <button type="submit" class="btn btn-block">회원가입</button>
+  </form>
+  <p class="form-note">이미 계정이 있으신가요? <a href="{% url 'account:login' %}">로그인</a></p>
+</div></section>
+{% endblock %}
+{% block extra_js %}
+<script src="https://www.google.com/recaptcha/api.js?render=6Le4zFMsAAAAALdibB-Nqi9WtTzA3gGRG2Ylbjid"></script>
+<script>
+grecaptcha.ready(function() {
+  document.getElementById('signupForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    grecaptcha.execute('6Le4zFMsAAAAALdibB-Nqi9WtTzA3gGRG2Ylbjid', {action: 'submit'}).then(function(token) {
+      document.getElementById('g-recaptcha-response').value = token;
+      document.getElementById('signupForm').submit();
+    });
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,93 @@
+/* 관리 화면(/manage/) */
+.studio { display: grid; grid-template-columns: 220px minmax(0, 1fr); max-width: 1440px; margin-inline: auto; width: 100%; }
+.side { padding: 28px 12px 40px 24px; border-right: 1px solid var(--line); font-size: 15px; }
+.side h2 { font-size: 13px; font-weight: 500; color: var(--sub); letter-spacing: 0; margin: 20px 12px 4px; }
+.side a { display: block; padding: 6px 12px; border-radius: 10px; color: var(--ink); }
+.side a:hover { background: var(--mist); text-decoration: none; }
+.side a[aria-current] { background: #dcebfb; color: #004f9e; font-weight: 600; }
+.desk { padding: 32px clamp(20px, 3vw, 48px) 96px; min-width: 0; }
+.desk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+.desk-head h1 { font-size: clamp(28px, 3.4vw, 38px); }
+.desk-head p { color: var(--sub); margin-top: 6px; font-size: 16px; }
+.desk > section + section { margin-top: 40px; }
+.desk > section > h2 { font-size: 21px; margin-bottom: 8px; }
+.count-list a { display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-top: 1px solid var(--line); color: var(--ink); }
+.count-list a:hover { color: var(--blue); text-decoration: none; }
+.count-list span { color: var(--sub); font-variant-numeric: tabular-nums; }
+.overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 48px; }
+.overview h2 { font-size: 21px; margin-bottom: 8px; }
+.search { display: flex; gap: 8px; margin-bottom: 20px; max-width: 460px; }
+.search .input { min-height: 44px; padding-block: 8px; }
+
+/* 체크해서 한꺼번에 바꾸기 */
+.bulkbar { position: sticky; top: calc(var(--nav-h) + 8px); z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; background: var(--ink); color: #fff; border-radius: var(--radius); padding: 8px 10px 8px 20px; margin-bottom: 14px; font-size: 15px; }
+.bulkbar b { margin-right: auto; }
+.bulkbar select { min-height: 40px; border: 0; border-radius: 10px; padding: 4px 10px; background: #fff; color: var(--ink); max-width: 220px; }
+.bulkbar .btn { min-height: 40px; }
+.check { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; cursor: pointer; }
+.grid td.pick, .grid th.pick { width: 44px; padding-inline: 0; }
+.grid tr.picked { background: #eef5fc; }
+.menu-tree { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 760px; }
+.menu-row { border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; padding: 6px 10px; }
+.menu-row > .line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.menu-row .line input[type=text] { flex: 1 1 160px; min-width: 0; min-height: 42px; border: 1px solid transparent; border-radius: 8px; padding: 6px 10px; font-weight: 600; }
+.menu-row .line input[type=text]:hover { border-color: var(--line); }
+.menu-row .line small { color: var(--sub); white-space: nowrap; }
+.menu-row .line label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 15px; }
+.menu-kids { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 8px 4px 6px 34px; min-height: 52px; border: 1.5px dashed var(--line); border-radius: var(--radius-sm); padding: 8px; }
+.menu-kids:not(:has([data-id]))::before { content: "여기로 끌어다 놓으면 폴더에 들어갑니다."; color: var(--sub); font-size: 15px; align-self: center; padding-left: 6px; }
+.diff { width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed; }
+.diff th, .diff td { text-align: left; vertical-align: top; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+.diff td > div { max-height: 260px; overflow: auto; white-space: pre-wrap; }
+.diff .old { background: #fdf0f0; }
+.diff .new { background: #eef8f0; }
+.diff th:first-child { width: 180px; }
+.lockbox { max-width: 460px; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px; align-items: start; }
+.panels h2 { font-size: 22px; margin-bottom: 8px; }
+.panels p { margin-bottom: 14px; }
+.qr svg { width: 210px; height: 210px; display: block; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.secret { font: 600 17px/1.6 ui-monospace, Consolas, monospace; letter-spacing: .06em; user-select: all; }
+.perm-table td, .perm-table th { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+
+/* 표: 칸이 곧 입력창. 고치고 벗어나면 저장 */
+.grid { width: 100%; border-collapse: collapse; font-size: 15px; }
+.grid th { text-align: left; font-weight: 500; font-size: 14px; color: var(--sub); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.grid td { padding: 6px 2px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.grid td.read { padding: 14px 10px; color: var(--sub); }
+.grid td.do { white-space: nowrap; text-align: right; padding: 4px 6px; }
+.grid td.do a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 7px; }
+.grid td.do .danger { color: var(--red); }
+.grid :is(input:not([type=checkbox]), textarea, select) { width: 100%; min-width: 90px; min-height: 40px; border: 1px solid transparent; border-radius: 8px; background: none; padding: 7px 9px; line-height: 1.5; }
+.grid textarea { field-sizing: content; max-height: 160px; min-width: 200px; resize: none; display: block; }
+.grid input[type=number] { min-width: 68px; width: 76px; }
+.grid input[type=checkbox] { margin: 10px; }
+.grid :is(input, textarea, select):hover { border-color: var(--line); }
+.grid :is(input, textarea, select):focus { outline: 0; border-color: var(--blue); background: #fff; box-shadow: 0 0 0 3px rgb(0 102 204 / .16); }
+.grid .ok { background: #dcf2e1 !important; }
+.grid .bad { border-color: var(--red) !important; }
+
+@media (max-width: 900px) {
+  .grid td.pick { width: auto; display: inline-block; }
+  .only-small { display: inline-flex !important; gap: 8px; font-size: 15px; }
+  .menu-kids { margin-left: 8px; }
+  .diff, .diff tbody, .diff tr, .diff td, .diff th { display: block; width: auto; }
+  .diff thead { display: none; }
+  .diff th:first-child { width: auto; border: 0; padding-bottom: 4px; }
+  .diff td::before { content: attr(data-label); display: block; color: var(--sub); font-size: 13px; }
+  .studio { display: block; }
+  .side { border: 0; border-bottom: 1px solid var(--line); padding: 8px 12px; overflow-x: auto; }
+  .side nav { display: flex; gap: 4px; }
+  .side h2 { display: none; }
+  .side a { white-space: nowrap; padding: 10px 14px; }
+  /* 표를 한 줄에 한 항목씩 카드로 */
+  .grid, .grid tbody, .grid tr, .grid td { display: block; }
+  .grid thead { display: none; }
+  .grid tr { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; }
+  .grid td, .grid td.read, .grid td.do { border: 0; padding: 5px 0; text-align: left; }
+  .grid td[data-label] { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; gap: 8px; }
+  .grid td[data-label]::before { content: attr(data-label); color: var(--sub); font-size: 14px; padding-top: 9px; }
+  .grid td.read::before { padding-top: 0; }
+  .grid :is(input:not([type=checkbox]), textarea, select) { border-color: var(--line); min-width: 0; font-size: 16px; }
+  .grid input[type=checkbox] { margin: 9px 0; }
+}

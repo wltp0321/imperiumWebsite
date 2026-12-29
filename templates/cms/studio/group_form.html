@@ -1,0 +1,14 @@
+{% extends "cms/studio/base.html" %}
+{% block title %}권한 그룹 {% if group %}편집{% else %}만들기{% endif %} - IMPERIUM CREW{% endblock %}
+{% block desk %}
+<a class="back" href="{% url 'studio:groups' %}">권한 그룹</a>
+<div class="desk-head"><h1>{% if group %}{{ group.name }}{% else %}그룹 만들기{% endif %}</h1></div>
+<form method="post" class="form" style="max-width:760px">{% csrf_token %}
+  {% include "_partials/field.html" with field=form.name %}
+  <table class="perm-table"><thead><tr><th>데이터</th>{% for a, name in actions %}<th>{{ name }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for label, cells in table %}<tr><th>{{ label }}</th>{% for pk, name, checked in cells %}<td>{% if pk %}<label class="check"><input type="checkbox" name="permissions" value="{{ pk }}" aria-label="{{ label }} {{ name }}"{% if checked %} checked{% endif %}></label>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+  {% if form.permissions.errors %}<p class="errors">{{ form.permissions.errors|join:" " }}</p>{% endif %}
+  <div class="actions"><button class="btn" type="submit">저장</button></div>
+</form>
+{% if group %}<form method="post" style="margin-top:20px">{% csrf_token %}<button class="text-btn" style="color:var(--red)" name="action" value="delete">이 그룹 삭제</button></form>{% endif %}
+{% endblock %}

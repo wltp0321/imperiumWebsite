@@ -1,0 +1,13 @@
+{# 회원·권한 관리 잠금 풀기 #}
+{% extends "cms/studio/base.html" %}
+{% block title %}관리자 확인 - IMPERIUM CREW{% endblock %}
+{% block desk %}
+<div class="desk-head"><div><h1>관리자 확인</h1><p>회원과 권한을 관리하려면 한 번 더 확인합니다. 15분 동안 쓰지 않으면 다시 잠깁니다.</p></div></div>
+<form method="post" class="form lockbox">{% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <div class="field"><label for="code">{% if security.password and security.otp_secret %}관리자 비밀번호 또는 OTP 번호{% elif security.password %}관리자 비밀번호{% else %}OTP 번호 6자리{% endif %}</label>
+    <input id="code" name="code" type="password" autocomplete="off"{% if not security.password %} inputmode="numeric"{% endif %} required autofocus>
+    {% if error %}<p class="errors" role="alert">{{ error }}</p>{% endif %}</div>
+  <div><button class="btn" type="submit">확인</button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "cms/studio/base.html" %}
+{% block title %}관리 - IMPERIUM CREW{% endblock %}
+{% block desk %}
+<div class="desk-head">
+  <div><h1>사이트 관리</h1><p>여기서 고친 내용은 사이트에 바로 반영됩니다.</p></div>
+  <div class="actions">
+    <a class="btn" href="{% url 'blog:post_create' %}">새 글 작성</a>
+    <a class="btn btn-line" href="{% url 'notice:create' %}">공지 작성</a>
+    <a class="btn btn-line" href="{% url 'studio:create' 'page' %}">새 페이지 만들기</a>
+  </div>
+</div>
+<div class="overview">
+  {% for name, items in overview %}
+  <section data-anim><h2>{{ name }}</h2><div class="count-list">
+    {% for item, count in items %}<a href="{% url 'studio:list' item.key %}">{{ item.label }} <span data-count>{{ count }}개</span></a>{% endfor %}
+  </div></section>
+  {% endfor %}
+</div>
+<p class="muted" style="margin-top:40px;font-size:15px">잘못 고치거나 지운 내용은 <a href="{% url 'studio:history' %}">수정 기록</a>에서 되돌릴 수 있습니다. 메뉴의 순서와 폴더는 <a href="{% url 'studio:menu' %}">상단 메뉴</a>에서 바꿉니다.</p>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}크루 소개 - IMPERIUM CREW{% endblock %}
+{% block description %}임페리움 크루를 소개하는 페이지{% endblock %}
+
+{% block content %}
+<header class="head head-center"><div class="wrap" data-stagger>
+  <h1>{% site_text "about_title" "크루 소개" %}</h1>
+  <p>{% site_text "about_subtitle" "임페리움 크루는 어딘가 수상한 게임크루 입니다." %}</p>
+</div></header>
+
+{% if about_crew or user.is_staff %}
+<section class="section section-mist" style="padding-top:clamp(48px,8vw,96px)"><div class="wrap">
+  <h2 data-anim="blur">{% site_text "about_features_title" "크루 특징" %}</h2>
+  <div class="features" data-list="about_feature"{% if user.is_staff %} data-sort="{% url 'studio:reorder' 'feature' %}"{% endif %}>
+    {% for about in about_crew %}
+    <div data-anim="zoom" data-id="{{ about.pk }}">
+      <span class="emoji"{% editable "feature" about "emoji" %}>{{ about.emoji }}</span>
+      <h3{% editable "feature" about "title" %}>{{ about.title|default_if_none:"" }}</h3>
+      <p class="pre"{% editable "feature" about "content" %}>{{ about.content|default_if_none:"" }}</p>
+      {% include "_partials/item_tools.html" with key="feature" obj=about name=about.title %}
+    </div>
+    {% endfor %}
+  </div>
+  {% include "_partials/item_add.html" with key="feature" list="about_feature" label="특징 추가" %}
+</div></section>
+{% endif %}
+
+{% if crew_info or user.is_staff %}
+<section class="section"><div class="wrap">
+  <h2 data-anim="blur">{% site_text "about_info_title" "크루 정보" %}</h2>
+  <dl class="spec" data-list="crew_info"{% if user.is_staff %} data-sort="{% url 'studio:reorder' 'block' %}"{% endif %}>
+    {% for block in crew_info %}
+    <div data-anim data-id="{{ block.pk }}">
+      <dt>{{ block.emoji }} <span{% editable "block" block "title" %}>{{ block.title }}</span></dt>
+      <dd>{% if block.url %}<a href="{{ block.url }}" target="_blank" rel="noopener">{% endif %}<span class="pre" data-count{% editable "block" block "text" %}>{{ block.text }}</span>{% if block.url %}</a>{% endif %}{% include "_partials/item_tools.html" with key="block" obj=block name=block.title %}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+  {% include "_partials/item_add.html" with key="block" group="crew_info" list="crew_info" label="정보 추가" %}
+</div></section>
+{% endif %}
+{% endblock %}

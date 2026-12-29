@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}작업 로그 삭제 - IMPERIUM CREW{% endblock %}
+{% block content %}{% include "_partials/confirm.html" with heading="작업 로그 삭제" text="이 기록을 삭제할까요?" quote=log.title cancel_url=log.get_absolute_url %}{% endblock %}

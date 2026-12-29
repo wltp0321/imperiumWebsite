@@ -1,0 +1,6 @@
+{# 박스 안의 최신 내용: tile #}
+{% if tile.content == 'crew' %}<div class="tile-body faces">
+  {% for crew in tile.items %}{% if crew.image %}<img class="face" src="{{ crew.image.url }}" alt="{{ crew.name }}">{% else %}<span class="face" role="img" aria-label="{{ crew.name }}">{{ crew.name|slice:":1" }}</span>{% endif %}{% endfor %}
+</div>{% else %}<ul class="tile-body tile-list">
+  {% for item in tile.items %}<li><a href="{{ item.get_absolute_url }}"><b>{% firstof item.title item.name "제목 없음" %}</b><span>{% if tile.content == 'project' %}{{ item.status }}{% elif item.date %}{{ item.date|date:"Y.m.d" }}{% else %}{{ item.created_at|date:"Y.m.d" }}{% endif %}</span></a></li>{% endfor %}
+</ul>{% endif %}

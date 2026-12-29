@@ -1,0 +1,7 @@
+<div class="meta">
+  {% if not post.is_published %}<span class="tag">비공개</span>{% endif %}
+  {% if post.category %}<span>{{ post.category.name }}</span>{% endif %}
+  <time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"Y.m.d" }}</time>
+  <span>조회 {{ post.view_count }}</span><span>좋아요 {{ post.n_likes }}</span><span>댓글 {{ post.n_comments }}</span>
+  {% if user.is_staff %}<a class="edit-only" href="{% url 'blog:post_edit' post.id %}">수정</a>{% endif %}
+</div>

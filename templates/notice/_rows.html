@@ -1,0 +1,14 @@
+{% load cms_tags %}<ul class="rows">
+  {% for notice in notices %}
+  <li data-anim id="{{ type }}-{{ notice.id }}"><article class="row-item">
+    <h2><a href="{{ notice.get_absolute_url }}">{{ notice.title|default:"제목 없음" }}</a>{% if not notice.is_published %} <span class="tag">비공개</span>{% endif %}</h2>
+    <time datetime="{{ notice.created_at|date:'c' }}">{{ notice.created_at|date:"Y.m.d H:i" }}</time>
+    {% if notice.plain %}<p>{{ notice|excerpt:140 }}</p>{% endif %}
+    {% if user.is_staff %}<div class="links edit-only">
+      <a href="{% url 'notice:edit' type notice.id %}">수정</a>
+      <a class="danger" href="{% url 'notice:delete' type notice.id %}">삭제</a>
+    </div>{% endif %}
+  </article></li>
+  {% empty %}<li class="empty" style="border:0">{{ empty }}</li>
+  {% endfor %}
+</ul>

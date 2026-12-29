@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}{{ post.title }} - IMPERIUM CREW{% endblock %}
+{% block description %}{{ post|excerpt:140 }}{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:clamp(28px,5vw,56px)"><div class="wrap blog blog-detail">
+  {% include "blog/_side.html" %}
+  <div>
+  <header class="article-head">
+    <a href="{% url 'blog:post_list' %}{% if post.category %}?category={{ post.category.pk }}{% endif %}">{{ post.category.name|default:"블로그" }}</a>
+    <h1 class="post-title">{{ post.title }}</h1>
+    <div class="meta">
+      {% include "_partials/who.html" with person=post.author %}
+      <time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"Y. n. j. H:i" }}</time>
+      <span>조회 {{ post.view_count }}</span>
+      {% if not post.is_published %}<span class="tag">비공개</span>{% endif %}
+      <button class="text-btn" type="button" data-copy>주소 복사</button>
+    </div>
+  </header>
+  <article class="prose{% if post.is_html %} se{% endif %}">{{ post|rich }}</article>
+  {% if post.tag_list %}<div class="tags">{% for tag in post.tag_list %}<a href="{% url 'blog:post_list' %}?tag={{ tag|urlencode }}">#{{ tag }}</a>{% endfor %}</div>{% endif %}
+
+  <div class="post-foot">
+    {% if user.is_authenticated %}
+    <button class="btn btn-soft like" id="like-button" type="button" data-url="{% url 'blog:like_post' post.pk %}" aria-pressed="{% if user in post.likes.all %}true{% else %}false{% endif %}">❤️ 좋아요 <span id="like-count">{{ post.total_likes }}</span></button>
+    {% else %}
+    <p class="muted">좋아요는 로그인 후 가능합니다.</p>
+    {% endif %}
+    {% if user.is_authenticated and user == post.author or user.is_staff %}
+    <div class="links{% if user.is_staff %} edit-only{% endif %}">
+      <a href="{% url 'blog:post_edit' post.pk %}">수정</a>
+      <a class="danger" href="{% url 'blog:post_delete' post.pk %}">삭제</a>
+    </div>
+    {% endif %}
+  </div>
+
+  <nav class="near" aria-label="같은 카테고리의 글">
+    <h2>{{ post.category.name|default:"블로그" }}의 다른 글 <span class="muted" style="font-weight:400">{{ sibling_total }}</span></h2>
+    <ul>{% for item in siblings %}<li><a href="{% url 'blog:post_detail' item.pk %}"{% if item == post %} aria-current="page"{% endif %}><span>{{ item.title }}</span><time>{{ item.created_at|date:"Y.m.d" }}</time></a></li>{% endfor %}</ul>
+    {% include "_partials/turn.html" %}
+  </nav>
+  </div>
+</div></section>
+
+<section class="section section-mist" id="comments"><div class="wrap narrow">
+  <h2 style="font-size:28px;margin-bottom:20px">댓글 <span class="muted" style="font-weight:400">{{ comments|length }}</span></h2>
+  {% for comment in comments %}{% if not comment.parent %}
+    {% include "blog/_comment.html" with top=True %}
+  {% endif %}{% empty %}<p class="muted">첫 댓글을 남겨 보세요.</p>{% endfor %}
+
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'blog:add_comment' post.pk %}" class="form" style="margin-top:32px;gap:12px">{% csrf_token %}
+    <label for="id_content" style="font-weight:600">댓글 작성</label>
+    {{ form.content }}
+    <div><button class="btn" type="submit">댓글 작성</button></div>
+  </form>
+  {% else %}
+  <p class="form-note">댓글 작성은 로그인 후 가능합니다. <a href="{% url 'account:login' %}?next={{ request.path|urlencode }}">로그인</a></p>
+  {% endif %}
+</div></section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // 좋아요: 새로고침 없이 반영
+  document.getElementById('like-button')?.addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    try {
+      const data = await site.post(btn.dataset.url, {});
+      document.getElementById('like-count').textContent = data.total_likes;
+      btn.setAttribute('aria-pressed', data.liked);
+      if (data.liked) window.motion?.burst(btn);
+    } catch (err) { site.toast(err.message, true); }
+  });
+</script>
+{% endblock %}

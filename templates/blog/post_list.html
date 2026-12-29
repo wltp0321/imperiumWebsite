@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}블로그 - IMPERIUM CREW{% endblock %}
+{% block description %}IMPERIUM CREW의 서버 소식과 공략을 공유하는 블로그{% endblock %}
+
+{% block content %}
+<header class="head"><div class="wrap" data-stagger>
+  <h1>{% site_text "blog_title" "블로그" %}</h1>
+  <p>{% site_text "blog_subtitle" "IMPERIUM Crew의 서버 소식, 공략, 꿀팁을 공유합니다." %}</p>
+  {% if user.is_staff %}<div class="actions"><a class="btn" href="{% url 'blog:post_create' %}">새 글 작성</a></div>{% endif %}
+</div></header>
+<section class="section"><div class="wrap blog">
+  {% include "blog/_side.html" with listing=True %}
+  <div>
+    <div class="blog-head">
+      <h2>{% if query %}'{{ query }}' 검색 결과{% elif tag %}#{{ tag }}{% elif category %}{{ category.name }}{% else %}전체보기{% endif %}<span>{{ posts.paginator.count }}</span></h2>
+      <div class="views"><a href="{% querystring view='list' %}"{% if view == 'list' %} aria-current="true"{% endif %}>목록</a><a href="{% querystring view='album' %}"{% if view == 'album' %} aria-current="true"{% endif %}>앨범</a></div>
+    </div>
+    <div{% if view == 'album' %} class="album"{% endif %}>
+    {% for post in posts %}
+      {% if view == 'album' %}
+      <article class="shot" data-anim="zoom">
+        <a class="thumb{% if not post.cover_url %} text{% endif %}" href="{% url 'blog:post_detail' post.id %}" tabindex="-1" aria-hidden="true">{% if post.cover_url %}<img src="{{ post.cover_url }}" alt="" loading="lazy">{% else %}<span>{{ post|excerpt:140 }}</span>{% endif %}</a>
+        <h3><a href="{% url 'blog:post_detail' post.id %}">{{ post.title }}</a></h3>
+        {% include "blog/_meta.html" %}
+      </article>
+      {% else %}
+      <article class="entry" data-anim>
+        <div>
+          <h3><a href="{% url 'blog:post_detail' post.id %}">{{ post.title }}</a></h3>
+          <p>{{ post|excerpt:160 }}</p>
+          {% include "blog/_meta.html" %}
+        </div>
+        {% if post.cover_url %}<a class="thumb" href="{% url 'blog:post_detail' post.id %}" tabindex="-1" aria-hidden="true"><img src="{{ post.cover_url }}" alt="" loading="lazy"></a>{% endif %}
+      </article>
+      {% endif %}
+    {% empty %}<p class="empty" style="margin-top:24px">{% if query or tag %}찾는 글이 없습니다.{% else %}등록된 게시글이 없습니다.{% endif %}</p>
+    {% endfor %}
+    </div>
+    {% if posts.has_other_pages %}{% include "_partials/pager.html" with objects=posts %}{% endif %}
+  </div>
+</div></section>
+{% endblock %}

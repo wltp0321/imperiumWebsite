@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}프로젝트 소개 - IMPERIUM CREW{% endblock %}
+{% block content %}
+<header class="head"><div class="wrap" data-stagger>
+  <h1>{% site_text "project_title" "프로젝트 소개" %}</h1>
+  <p>{% site_text "project_subtitle" "IMPERIUM Crew 프로젝트를 확인하세요." %}</p>
+  {% if user.is_staff %}<div class="actions edit-only"><a class="btn" href="{% url 'projects:create' %}">새 프로젝트 추가</a></div>{% endif %}
+</div></header>
+<section class="section"><div class="wrap"><div class="cards"{% if user.is_staff %} data-sort="{% url 'studio:reorder' 'project' %}"{% endif %}>
+  {% for project in projects %}
+  <article class="card" data-anim="zoom" data-id="{{ project.pk }}"{% if project.github_repo %} data-update-url="{% url 'projects:github_last_update' project.id %}"{% endif %}>
+    <div class="card-top"><h2>{{ project.name }}</h2>{% if not project.is_published %}<span class="tag">비공개</span>{% endif %}{% include "projects/_status.html" %}</div>
+    <p>{{ project.description|default_if_none:""|truncatewords:20 }}</p>
+    <div class="foot">
+      {% if project.github_repo %}<p class="muted github-last-update" style="font-size:14px">GitHub 업데이트 확인 중</p>{% endif %}
+      <div class="links">
+        {% if project.detail_url %}<a href="{{ project.detail_url }}" target="_blank" rel="noopener">자세히 보기</a>
+        {% else %}<a href="{% url 'projects:detail' project.id %}">자세히 보기</a>{% endif %}
+      </div>
+      {% if user.is_staff %}<div class="staff-row edit-only">
+        {% include "_partials/handle.html" with name=project.name %}
+        <a href="{% url 'projects:edit' project.id %}">수정</a>
+        <a class="danger" href="{% url 'projects:delete' project.id %}">삭제</a>
+      </div>{% endif %}
+    </div>
+  </article>
+  {% empty %}<p class="empty">등록된 프로젝트가 없습니다.</p>
+  {% endfor %}
+</div></div></section>
+{% endblock %}
+{% block extra_js %}
+<script>
+  // GitHub 저장소가 연결된 카드만 마지막 업데이트를 조회
+  document.querySelectorAll('[data-update-url]').forEach(async card => {
+    const text = card.querySelector('.github-last-update');
+    try {
+      const { last_update } = await (await fetch(card.dataset.updateUrl)).json();
+      text.textContent = last_update
+        ? `마지막 업데이트 ${new Date(last_update).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' })}`
+        : '업데이트 정보 없음';
+    } catch { text.textContent = '업데이트 정보 없음'; }
+  });
+</script>
+{% endblock %}

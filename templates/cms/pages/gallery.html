@@ -1,0 +1,16 @@
+{% extends "cms/pages/base_page.html" %}
+{% load cms_tags %}
+{% block entries %}
+<div class="cards">
+  {% for entry in entries %}
+  <article class="card" data-anim="zoom">
+    {% if entry.image %}<a class="cover" href="{{ entry.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ entry.image.url }}" alt="" loading="lazy"></a>{% endif %}
+    <div class="card-top"><h2>{{ entry.title }}</h2>{% if not entry.is_published %}<span class="tag">비공개</span>{% endif %}</div>
+    <p class="muted">{% if entry.summary %}{{ entry.summary }}{% else %}{{ entry|excerpt:90 }}{% endif %}</p>
+    <div class="foot links"><a href="{{ entry.get_absolute_url }}">자세히 보기</a>
+      {% if entry.link %}<a href="{{ entry.link }}" target="_blank" rel="noopener">바로 가기</a>{% endif %}</div>
+  </article>
+  {% empty %}<p class="empty">아직 올린 글이 없습니다.</p>
+  {% endfor %}
+</div>
+{% endblock %}

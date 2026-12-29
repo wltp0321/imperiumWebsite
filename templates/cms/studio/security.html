@@ -1,0 +1,39 @@
+{# 관리자 비밀번호·OTP 만들기 #}
+{% extends "cms/studio/base.html" %}
+{% block title %}관리자 비밀번호·OTP - IMPERIUM CREW{% endblock %}
+{% block desk %}
+<div class="desk-head"><div><h1>관리자 비밀번호·OTP</h1><p>{% if security.is_ready %}회원과 권한을 관리할 때 쓰는 확인 방법입니다. 둘 다 만들어 두면 아무거나 쓸 수 있습니다.{% else %}회원과 권한을 관리하려면 먼저 비밀번호나 OTP 중 하나를 만들어 주세요.{% endif %}</p></div>
+  {% if security.is_ready %}<form method="post" action="{% url 'studio:lock' %}">{% csrf_token %}<button class="btn btn-soft">지금 잠그기</button></form>{% endif %}</div>
+<div class="panels">
+  <section>
+    <h2>관리자 비밀번호 {% if security.password %}<span class="tag tag-green">사용 중</span>{% endif %}</h2>
+    <p class="muted">로그인 비밀번호와 다르게 정해 주세요.</p>
+    <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="password">
+      {% if error_action == 'password' and error %}<p class="errors" role="alert">{{ error }}</p>{% endif %}
+      {% if not security.is_ready %}<div class="field"><label for="lp1">지금 로그인 비밀번호</label><input id="lp1" type="password" name="login_password" autocomplete="current-password" required></div>{% endif %}
+      <div class="field"><label for="np1">{% if security.password %}새 {% endif %}관리자 비밀번호</label><input id="np1" type="password" name="new_password" autocomplete="new-password" required></div>
+      <div class="field"><label for="np2">한 번 더 입력</label><input id="np2" type="password" name="new_password2" autocomplete="new-password" required></div>
+      <div><button class="btn" type="submit">{% if security.password %}비밀번호 바꾸기{% else %}비밀번호 만들기{% endif %}</button></div>
+    </form>
+    {% if security.password and security.otp_secret %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="remove_password"><button class="text-btn" style="color:var(--red)">관리자 비밀번호 삭제</button></form>{% endif %}
+  </section>
+  <section>
+    <h2>OTP {% if security.otp_secret %}<span class="tag tag-green">사용 중</span>{% endif %}</h2>
+    {% if security.otp_secret %}
+      <p class="muted">인증 앱에 보이는 6자리 번호로 확인합니다. 휴대폰을 바꾸려면 삭제한 뒤 다시 연결하세요.</p>
+      {% if error_action == 'remove_otp' and error %}<p class="errors" role="alert">{{ error }}</p>{% endif %}
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="remove_otp"><button class="btn btn-soft">OTP 연결 삭제</button></form>
+    {% else %}
+      <p class="muted">Google Authenticator 같은 인증 앱으로 QR 코드를 찍고, 앱에 보이는 6자리를 입력하세요.</p>
+      <div class="qr">{{ qr|safe }}</div>
+      <p style="margin-top:12px;font-size:15px">QR을 찍을 수 없으면 앱에 이 키를 입력하세요.<br><span class="secret">{{ secret }}</span></p>
+      <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="otp">
+        {% if error_action == 'otp' and error %}<p class="errors" role="alert">{{ error }}</p>{% endif %}
+        {% if not security.is_ready %}<div class="field"><label for="lp2">지금 로그인 비밀번호</label><input id="lp2" type="password" name="login_password" autocomplete="current-password" required></div>{% endif %}
+        <div class="field"><label for="otp">OTP 번호 6자리</label><input id="otp" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></div>
+        <div><button class="btn" type="submit">OTP 연결</button></div>
+      </form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

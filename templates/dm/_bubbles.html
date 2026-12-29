@@ -1,0 +1,2 @@
+{% for m in messages_ %}{% if m.sender_id == user.pk %}<div class="bubble me" data-id="{{ m.pk }}">{{ m.body }}</div><small class="bubble-time me"{% if not m.read_at %} data-id="{{ m.pk }}"{% endif %}>{{ m.created_at|date:"n.j. H:i" }}<span class="read">{% if m.read_at %} 읽음{% endif %}</span></small>{% else %}<div class="bubble" data-id="{{ m.pk }}">{{ m.body }}</div><small class="bubble-time">{{ m.created_at|date:"n.j. H:i" }}</small>{% endif %}
+{% endfor %}

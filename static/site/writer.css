@@ -1,0 +1,48 @@
+/* 글쓰기 편집기 */
+.w-form { display: block; }
+.w-top { position: sticky; top: var(--nav-h); z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+.w-top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; max-width: 1000px; }
+.w-top b { font-size: 17px; }
+.w-sheet { max-width: 920px; }
+.w-title { width: 100%; border: 0; border-bottom: 1px solid var(--line); outline: 0; resize: none; overflow: hidden; background: none; display: block; padding: 34px 4px 18px; font-size: clamp(28px, 4.4vw, 40px); font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+.w-title:focus { border-color: var(--blue); }
+.w-title::placeholder { color: #a1a1a6; }
+.writer { position: relative; }
+.w-bar { position: sticky; top: var(--nav-h); z-index: 10; background: #fff; border-bottom: 1px solid var(--line); padding: 6px 0; }
+.w-form .w-bar { top: calc(var(--nav-h) + 61px); }
+.w-row { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; }
+.w-row + .w-row { margin-top: 2px; }
+.w-row button, .w-photo button { border: 0; background: none; border-radius: 8px; min-width: 40px; min-height: 40px; padding: 0 9px; font-size: 15px; cursor: pointer; display: inline-grid; place-items: center; }
+.w-row button:hover { background: var(--mist); }
+.w-row button[aria-pressed=true] { background: #dcebfb; color: #004f9e; }
+.form .w-row select, .w-row select { width: auto; min-height: 40px; padding: 4px 8px; font-size: 15px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.w-table { background: var(--mist); border-radius: 8px; }
+.w-a { border-bottom: 3px solid var(--red); line-height: 1.1; }
+.w-hl { background: #ffe58a; padding: 0 3px; line-height: 1.3; }
+.w-pop { position: relative; }
+.w-colors { position: absolute; z-index: 12; top: 44px; left: -60px; width: 300px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px; box-shadow: 0 12px 32px rgb(0 0 0 / .16); }
+.w-colors .swatches button { min-width: 0; min-height: 0; padding: 0; border-radius: 6px; }
+.w-page { min-height: 52vh; padding: 28px 4px 80px; outline: 0; position: relative; cursor: text; }
+.w-page.blank::before { content: attr(data-placeholder); position: absolute; color: #8a8a8f; pointer-events: none; }
+.w-page figure { cursor: pointer; }
+.w-page figure.sel img, .w-page figure.video.sel iframe { outline: 3px solid var(--blue); outline-offset: 2px; }
+.w-page figure.video iframe { pointer-events: none; }
+.w-page figure.cover::after { content: "대표"; position: absolute; top: 10px; left: 10px; background: var(--blue); color: #fff; font-size: 13px; padding: 3px 9px; border-radius: 999px; }
+.w-page figcaption { cursor: text; outline: 0; min-height: 1.6em; }
+.w-page figcaption:empty::before { content: attr(data-placeholder); color: #8a8a8f; }
+.writer.drag .w-page { background: #eef6fd; }
+.w-photo { position: absolute; z-index: 11; display: flex; flex-wrap: wrap; background: rgb(29 29 31 / .95); color: #fff; border-radius: 10px; padding: 3px; max-width: 100%; }
+.w-photo button:hover { background: rgb(255 255 255 / .16); }
+.w-status { font-size: 14px; color: var(--sub); min-height: 24px; }
+.w-form .w-status { position: sticky; bottom: 0; background: rgb(255 255 255 / .94); padding: 10px 4px; }
+.w-draft { background: #dcebfb; border-radius: var(--radius-sm); padding: 8px 16px; margin: 16px 0; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.w-draft button { border: 0; background: none; color: var(--blue); min-height: 40px; cursor: pointer; padding: 0; font-weight: 600; }
+.field .writer { border: 1px solid #a1a1a6; border-radius: var(--radius-sm); padding: 0 14px; }
+.field .writer .w-page { min-height: 320px; padding-bottom: 30px; }
+@media (max-width: 734px) {
+  /* 휴대폰: 도구를 한 줄로 두고 옆으로 밀어서 사용 */
+  .w-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .w-row > * { flex: none; }
+  .w-row:has(.w-colors:not([hidden])) { overflow: visible; }
+  .w-colors { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; }
+}

@@ -1,0 +1,10 @@
+{# 삭제 확인 공용 화면: heading, text, quote(선택), cancel_url #}
+<section class="section"><div class="wrap tiny head-center" style="text-align:center" data-stagger>
+  <h1 class="section-title" style="margin-bottom:16px">{{ heading }}</h1>
+  <p class="muted" style="margin-bottom:28px">{{ text }}</p>
+  {% if quote %}<div class="quote" style="text-align:left">{{ quote }}</div>{% endif %}
+  <form method="post" class="actions">{% csrf_token %}
+    <a class="btn btn-soft" href="{{ cancel_url }}">취소</a>
+    <button class="btn btn-danger" type="submit">삭제</button>
+  </form>
+</div></section>

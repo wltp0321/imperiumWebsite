@@ -1,0 +1,13 @@
+{# 댓글: 블로그 글마다 모아 보기 #}
+{% extends "cms/studio/base.html" %}
+{% block title %}댓글 관리 - IMPERIUM CREW{% endblock %}
+{% block desk %}
+<div class="desk-head"><div><h1>댓글</h1><p>글을 고르면 그 글에 달린 댓글을 볼 수 있습니다.</p></div>
+  <a class="btn btn-soft" href="?post=all">모든 댓글 보기</a></div>
+<form class="search" role="search"><input class="input" type="search" name="q" value="{{ query }}" aria-label="글 제목 검색" placeholder="글 제목 검색"><button class="btn btn-soft" type="submit">검색</button></form>
+<div class="count-list" style="max-width:820px">
+  {% for post in objects %}<a href="?post={{ post.pk }}"><b style="font-weight:600">{{ post.title }}</b><span>댓글 {{ post.n }}개, 최근 {{ post.last|date:"Y.m.d H:i" }}</span></a>
+  {% empty %}<p class="empty">{% if query %}검색 결과가 없습니다.{% else %}아직 댓글이 달린 글이 없습니다.{% endif %}</p>{% endfor %}
+</div>
+{% if objects.has_other_pages %}{% include "_partials/pager.html" %}{% endif %}
+{% endblock %}

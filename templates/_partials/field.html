@@ -1,0 +1,12 @@
+{# 입력칸 하나: field #}
+<div class="field{% if field.widget_type == 'checkbox' %} field-check{% elif field.widget_type == 'radioselect' %} field-radio{% elif field.widget_type == 'checkboxselectmultiple' %} field-radio{% endif %}">
+  {% if field.widget_type == 'checkbox' %}
+    <label>{{ field }} {{ field.label }}</label>
+  {% elif field.widget_type == 'radioselect' or field.widget_type == 'checkboxselectmultiple' %}
+    <div class="label">{{ field.label }}</div>{{ field }}
+  {% else %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <span class="muted" style="font-weight:400">(선택)</span>{% endif %}</label>{{ field }}
+  {% endif %}
+  {% if field.help_text %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
+  {% for error in field.errors %}<p class="errors" role="alert">{{ error }}</p>{% endfor %}
+</div>

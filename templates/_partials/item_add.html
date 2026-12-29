@@ -1,0 +1,4 @@
+{# 관리자용 추가 버튼. key(관리 이름), group(블록 위치, 선택), list(새로 그릴 data-list 이름), label #}
+{% if user.is_staff %}<div class="actions edit-only" style="margin-top:32px{% if center %};justify-content:center{% endif %}">
+  <button class="btn btn-line" type="button" data-quick="{% url 'studio:quick_add' key %}{% if group %}?group={{ group }}{% endif %}" data-target="{{ list }}">{{ label }}</button>
+</div>{% endif %}

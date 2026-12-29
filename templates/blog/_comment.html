@@ -1,0 +1,15 @@
+<div class="comment"{% if top %} data-anim{% endif %}>
+  <div class="comment-top">
+    {% include "_partials/who.html" with person=comment.author %}
+    <small>{{ comment.created_at|date:"Y-m-d H:i" }}{% if comment.updated_at|date:"YmdHi" != comment.created_at|date:"YmdHi" %} (수정 {{ comment.updated_at|date:"Y-m-d H:i" }}){% endif %}</small>
+  </div>
+  <p>{{ comment.content }}</p>
+  {% if user.is_authenticated %}<div class="links">
+    {% if top %}<a href="{% url 'blog:add_reply' post.pk comment.pk %}">답글</a>{% endif %}
+    {% if user == comment.author or user.is_staff %}
+    <a{% if user != comment.author %} class="edit-only"{% endif %} href="{% url 'blog:comment_edit' comment.pk %}">수정</a>
+    <a class="danger{% if user != comment.author %} edit-only{% endif %}" href="{% url 'blog:comment_delete' comment.pk %}">삭제</a>
+    {% endif %}
+  </div>{% endif %}
+  {% if top %}{% for reply in comment.replies.all %}{% include "blog/_comment.html" with comment=reply top=False %}{% endfor %}{% endif %}
+</div>

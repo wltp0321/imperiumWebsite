@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}회원 탈퇴 - IMPERIUM CREW{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap tiny">
+  <a class="back" href="{% url 'account:edit' %}">회원 정보 수정</a>
+  <h1 class="section-title" style="margin-bottom:12px">회원 탈퇴</h1>
+  <p class="muted" style="margin-bottom:28px">비밀번호를 입력하여 탈퇴를 완료하세요. 작성한 글과 댓글, 주고받은 메시지도 함께 삭제됩니다.</p>
+  <form method="post" class="form">{% csrf_token %}
+    <div class="field"><label for="password">비밀번호</label><input type="password" name="password" id="password" autocomplete="current-password" required></div>
+    <button type="submit" class="btn btn-danger">탈퇴하기</button>
+  </form>
+</div></section>
+{% endblock %}

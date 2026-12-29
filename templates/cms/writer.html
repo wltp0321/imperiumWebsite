@@ -1,0 +1,31 @@
+{# 블로그·작업 로그·공지가 같이 쓰는 글쓰기 화면: form, heading, editing, back #}
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ heading }} {% if editing %}수정{% else %}글쓰기{% endif %} - IMPERIUM CREW{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'site/writer.css' %}?v={{ ASSET_VERSION }}">{% endblock %}
+{% block content %}
+<form method="post" class="w-form"{% if editing %} data-editing="1"{% endif %}>{% csrf_token %}
+  <div class="w-top"><div class="wrap">
+    <a class="back" style="margin:0" href="{{ back }}">나가기</a>
+    <b>{{ heading }} {% if editing %}수정{% else %}글쓰기{% endif %}</b>
+    <div class="actions">
+      {% if editing %}<button class="btn btn-soft" type="button" data-publish>설정</button><button class="btn" type="submit">저장</button>
+      {% else %}<button class="btn" type="button" data-publish>발행</button>{% endif %}
+    </div>
+  </div></div>
+  <div class="wrap w-sheet">
+    {% if form.errors %}<div class="errors" role="alert" style="padding-top:16px">저장하지 못했습니다. {{ form.non_field_errors|join:" " }} {{ form.title.errors|join:" " }} {{ form.content.errors|join:" " }}</div>{% endif %}
+    {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+    <textarea class="w-title" name="title" rows="1" maxlength="200" required placeholder="제목" aria-label="제목">{{ form.title.value|default_if_none:"" }}</textarea>
+    {{ form.content }}
+  </div>
+  <dialog class="quick" aria-label="발행 설정">
+    <h2>{% if editing %}설정{% else %}발행{% endif %}</h2>
+    <div class="form">
+      {% for field in form.visible_fields %}{% if field.name != 'title' and field.name != 'content' %}{% include "_partials/field.html" %}{% endif %}{% endfor %}
+      <div class="actions"><button class="btn" type="submit">{% if editing %}저장{% else %}발행하기{% endif %}</button><button class="btn btn-soft" type="button" data-close>계속 쓰기</button></div>
+    </div>
+  </dialog>
+</form>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'site/writer.js' %}?v={{ ASSET_VERSION }}"></script>{% endblock %}

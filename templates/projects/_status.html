@@ -1,0 +1,1 @@
+<span class="tag{% if project.status == '완료' %} tag-green{% elif project.status != '중지' %} tag-blue{% endif %}">{% if project.status == '진행중' %}진행 중{% else %}{{ project.status }}{% endif %}</span>

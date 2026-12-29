@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}{{ entry.title }} - {{ page.title }}{% endblock %}
+{% block description %}{% if entry.summary %}{{ entry.summary }}{% else %}{{ entry|excerpt:140 }}{% endif %}{% endblock %}
+{% block content %}
+<header class="head"><div class="wrap narrow" data-stagger>
+  <a class="back" href="{{ page.get_absolute_url }}">{{ page.title }}</a>
+  <h1 class="post-title"{% editable "entry" entry "title" %}>{{ entry.title }}</h1>
+  {% if entry.summary %}<p{% editable "entry" entry "summary" %}>{{ entry.summary }}</p>{% endif %}
+  <p style="font-size:16px"><time datetime="{{ entry.date|date:'c' }}">{{ entry.date|date:"Y.m.d" }}</time>{% if not entry.is_published %} <span class="tag">비공개</span>{% endif %}</p>
+</div></header>
+<section class="section"><div class="wrap narrow">
+  <article class="prose{% if entry.is_html %} se{% endif %}">
+    {% if entry.image %}<img src="{{ entry.image.url }}" alt="{{ entry.title }}">{% endif %}
+    {{ entry|rich }}
+  </article>
+  {% if entry.link %}<p style="margin-top:32px"><a class="btn" href="{{ entry.link }}" target="_blank" rel="noopener">바로 가기</a></p>{% endif %}
+  {% if user.is_staff %}<div class="links edit-only" style="margin-top:32px">
+    <a href="{% url 'studio:edit' 'entry' entry.pk %}">수정</a>
+    <a class="danger" href="{% url 'studio:delete' 'entry' entry.pk %}">삭제</a>
+  </div>{% endif %}
+</div></section>
+{% endblock %}

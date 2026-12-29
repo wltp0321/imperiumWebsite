@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}답글 작성 - {{ post.title }} | IMPERIUM CREW{% endblock %}
+{% block description %}{{ post.title }} 게시글의 댓글에 대한 답글을 작성하는 페이지입니다.{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap narrow">
+  <a class="back" href="{% url 'blog:post_detail' post.pk %}">글로 돌아가기</a>
+  <h1 class="section-title">답글 작성</h1>
+  <div class="quote"><b>{{ parent.author|nick }}</b>
+{{ parent.content }}</div>
+  <form method="post" class="form">{% csrf_token %}
+    <div class="field"><label for="id_content">내용</label>{{ form.content }}{{ form.content.errors }}</div>
+    <button class="btn" type="submit">답글 작성하기</button>
+  </form>
+</div></section>
+{% endblock %}

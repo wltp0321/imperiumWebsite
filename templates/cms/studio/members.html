@@ -1,0 +1,28 @@
+{% extends "cms/studio/base.html" %}
+{% load cms_tags %}
+{% block title %}회원 관리 - IMPERIUM CREW{% endblock %}
+{% block desk %}
+<div class="desk-head"><div><h1>회원</h1><p>{{ objects.paginator.count }}명</p></div>
+  <form method="post" action="{% url 'studio:lock' %}">{% csrf_token %}<button class="btn btn-soft">지금 잠그기</button></form></div>
+<nav class="filters" aria-label="회원 구분"><a href="?"{% if not role %} aria-current="true"{% endif %}>전체</a><a href="?role=staff"{% if role == 'staff' %} aria-current="true"{% endif %}>관리자</a><a href="?role=inactive"{% if role == 'inactive' %} aria-current="true"{% endif %}>로그인 막힘</a></nav>
+<form class="search" role="search">{% if role %}<input type="hidden" name="role" value="{{ role }}">{% endif %}<input class="input" type="search" name="q" value="{{ query }}" placeholder="별명, 아이디, 이메일" aria-label="회원 검색"><button class="btn btn-soft" type="submit">검색</button></form>
+{% if objects %}
+<div class="bulkbar" data-url="{% url 'studio:members_bulk' %}" data-warning="쓴 글과 댓글, 메시지도 함께 지워지고 되살릴 수 없습니다." hidden>
+  <b aria-live="polite"></b>
+  <select data-what aria-label="바꿀 항목"><option value="member">로그인·권한</option></select>
+  <select data-values="member" aria-label="바꿀 값"><option value="activate">로그인 허용</option><option value="deactivate">로그인 막기</option><option value="staff">관리자로 지정</option><option value="unstaff">관리자 해제</option></select>
+  <button class="btn" type="button" data-apply>한꺼번에 바꾸기</button><button class="btn btn-danger" type="button" data-delete>삭제</button><button class="btn btn-soft" type="button" data-clear>선택 해제</button>
+</div>
+<table class="grid">
+  <thead><tr><th class="pick"><label class="check"><input type="checkbox" data-pick-all aria-label="모두 선택"></label></th><th>별명</th><th>아이디</th><th>이메일</th><th>구분</th><th>가입일</th><th>마지막 로그인</th><th><span hidden>작업</span></th></tr></thead>
+  <tbody>{% for m in objects %}<tr>
+    <td class="pick"><label class="check"><input type="checkbox" data-pick value="{{ m.pk }}" aria-label="{{ m.username }} 선택"></label></td>
+    <td class="read" data-label="별명" style="color:var(--ink)">{{ m|nick }}</td><td class="read" data-label="아이디">{{ m.username }}</td><td class="read" data-label="이메일">{{ m.email }}</td>
+    <td class="read" data-label="구분">{% if m.is_superuser %}<span class="tag tag-blue">최고 관리자</span>{% elif m.is_staff %}<span class="tag tag-blue">관리자</span>{% else %}회원{% endif %}{% if not m.is_active %} <span class="tag">로그인 막힘</span>{% endif %}</td>
+    <td class="read" data-label="가입일">{{ m.date_joined|date:"Y.m.d" }}</td><td class="read" data-label="마지막 로그인">{{ m.last_login|date:"Y.m.d H:i"|default:"없음" }}</td>
+    <td class="do"><a href="{% url 'studio:member_edit' m.pk %}">편집</a></td>
+  </tr>{% endfor %}</tbody>
+</table>
+{% if objects.has_other_pages %}{% include "_partials/pager.html" %}{% endif %}
+{% else %}<p class="empty">찾는 회원이 없습니다.</p>{% endif %}
+{% endblock %}

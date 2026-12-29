@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}공지사항 - IMPERIUM CREW{% endblock %}
+{% block content %}
+<header class="head"><div class="wrap" data-stagger>
+  <h1>{% site_text "notice_title" "공지사항" %}</h1>
+  <p>{% site_text "notice_subtitle" "서버의 최신 소식과 중요한 안내사항을 확인하세요." %}</p>
+  {% if user.is_staff %}<div class="actions"><a class="btn" href="{% url 'notice:create' %}">공지 작성</a></div>{% endif %}
+</div></header>
+<section class="section" id="important"><div class="wrap">
+  <h2 data-anim="blur">중요 공지</h2>
+  {% include "notice/_rows.html" with notices=ImportantNotices type="important" empty="중요 공지가 없습니다." %}
+</div></section>
+<section class="section" id="normal" style="padding-top:0"><div class="wrap">
+  <h2 data-anim="blur">일반 공지</h2>
+  {% include "notice/_rows.html" with notices=NormalNotices type="normal" empty="일반 공지가 없습니다." %}
+</div></section>
+<section class="section section-mist" id="archived"><div class="wrap">
+  <h2 data-anim="blur">아카이브 공지</h2>
+  {% include "notice/_rows.html" with notices=ArchivedNotices type="archived" empty="아카이브 공지가 없습니다." %}
+</div></section>
+{% endblock %}

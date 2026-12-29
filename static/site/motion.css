@@ -1,0 +1,119 @@
+/* ==========================================================
+   움직임 전용 스타일. <html class="motion"> 일 때만 작동
+   - 하나씩 등장: 요소에 data-anim (값: 없음 | zoom | blur)
+   - 자식이 차례로 등장: 부모에 data-stagger
+   ========================================================== */
+:root { --spring: cubic-bezier(.2, 1.3, .4, 1); --ease: cubic-bezier(.16, 1, .3, 1); }
+
+/* 1. 스크롤 등장 */
+.motion [data-anim], .motion [data-stagger] > * {
+  transition: opacity .8s var(--ease), translate .9s var(--ease), scale .9s var(--ease), filter .8s var(--ease);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.motion [data-anim]:not(.in), .motion [data-stagger]:not(.in) > * { opacity: 0; translate: 0 44px; }
+.motion [data-anim=zoom]:not(.in) { translate: 0 30px; scale: .86; }
+.motion [data-anim=blur]:not(.in) { translate: 0 18px; scale: 1.05; filter: blur(14px); }
+.motion [data-stagger] > :nth-child(2) { --i: 1; }
+.motion [data-stagger] > :nth-child(3) { --i: 2; }
+.motion [data-stagger] > :nth-child(4) { --i: 3; }
+.motion [data-stagger] > :nth-child(n+5) { --i: 4; }
+
+/* 2. 메인 첫 화면: 글자 등장, 블록 지형 */
+.hero { position: relative; padding-bottom: clamp(210px, 30vw, 430px); }
+.hero h1 { font-kerning: none; }
+.hero-in { position: relative; z-index: 1; pointer-events: none; will-change: transform; }
+.hero-in a, .hero-in [data-edit] { pointer-events: auto; }
+.hero canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(230px, 34vw, 480px); }
+.hero h1 .pre:has(.char) { background: none; } /* 글자마다 따로 색을 채우는 동안 겹침 방지 */
+.hero h1 .word { display: inline-block; white-space: nowrap; }
+.hero h1 .char { display: inline-block; background: linear-gradient(180deg, var(--deep) 12%, var(--sky) 88%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .07em .1em; margin: 0 -.07em; }
+.motion .hero h1 .char { animation: char-in .95s var(--spring) both; animation-delay: calc(var(--c) * 45ms); }
+.motion .hero p { animation: rise .9s var(--ease) .55s both; }
+.motion .hero .btn { animation: rise .9s var(--ease) .7s both; }
+@keyframes char-in { from { opacity: 0; transform: translateY(.7em) rotateX(-70deg) scale(.8); filter: blur(10px); } }
+@keyframes rise { from { opacity: 0; translate: 0 30px; } }
+.motion .ribbon { animation: ribbon .6s var(--ease) both; }
+@keyframes ribbon { from { opacity: 0; transform: translateY(-100%); } }
+
+/* 3. 타일: 화면에 들어오며 커지고, 안의 내용은 차례로 등장 */
+.motion .tiles { overflow: clip; }
+.motion .tiles .tile { transform: scale(var(--grow, 1)); border-radius: var(--corner, 0); }
+.motion .tile-gradient { background-size: 100% 220%; animation: drift 9s ease-in-out infinite alternate; }
+@keyframes drift { from { background-position: 0 0; } to { background-position: 0 100%; } }
+.tile .tile-list a { transition: padding .35s var(--ease); }
+.motion .face { transition: transform .5s var(--spring), margin .7s var(--spring); transition-delay: 0s; }
+.motion [data-stagger]:not(.in) .face { margin-inline: -36px; transform: rotate(-25deg) scale(.6); }
+
+/* 4. 마우스·터치 반응 (마우스가 있는 기기에서만 hover) */
+.motion .btn { transition: background-color .15s, color .15s, transform .35s var(--spring); }
+.motion .btn:active { transform: scale(.94); }
+.motion .card, .motion .person .photo { transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.motion .person .photo { background-size: 100% 200%; transition: transform .6s var(--ease), box-shadow .6s, background-position .8s var(--ease); }
+.motion .card .cover img { transition: scale .8s var(--ease); }
+.motion .row-item h2 a, .motion .row-item h3 { transition: translate .4s var(--ease), color .2s; display: inline-block; }
+.motion .features .emoji { width: fit-content; transform-origin: 50% 90%; }
+.nav-glider { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .motion .tile .tile-list a:hover { padding-left: 10px; text-decoration: none; }
+  .motion .faces:hover .face { margin-inline: 2px; }
+  .motion .face:hover { transform: translateY(-14px) scale(1.12); z-index: 1; }
+  .motion .card:hover, .motion .person:hover .photo { box-shadow: 0 24px 48px rgb(5 70 140 / .2); }
+  .motion .person:hover .photo { transform: translateY(-8px); background-position: 0 100%; }
+  .motion .card:hover .cover img { scale: 1.07; }
+  .motion .row-item h2 a:hover { translate: 10px 0; color: var(--blue); text-decoration: none; }
+  .motion .features > div:hover .emoji { animation: wiggle .7s var(--ease); }
+  .motion .links a:hover { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 78% / 100% 1px no-repeat; animation: underline .35s var(--ease); }
+}
+@keyframes underline { from { background-size: 0 1px; } }
+@keyframes wiggle { 20% { transform: rotate(-14deg) scale(1.25); } 45% { transform: rotate(11deg) scale(1.2); } 70% { transform: rotate(-6deg) scale(1.08); } }
+
+/* 5. 메뉴 */
+@media (min-width: 1001px) {
+  .motion .nav-links { position: relative; }
+  .motion .nav-glider { display: block; position: absolute; left: 0; bottom: 2px; height: 2px; width: 1px; border-radius: 2px; background: var(--blue); opacity: 0; transform-origin: 0 0; transition: transform .45s var(--ease), opacity .25s; pointer-events: none; }
+  .motion .nav-more[open] div { animation: drop .3s var(--ease); }
+}
+@media (max-width: 1000px) {
+  .motion .nav.open .nav-links { animation: menu-open .45s var(--ease); }
+  .motion .nav.open .nav-links a { animation: rise .6s var(--ease) both; animation-delay: calc(60ms + var(--n, 0) * 45ms); }
+}
+@keyframes drop { from { opacity: 0; transform: translateY(-10px) scale(.97); } }
+@keyframes menu-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* 6. 글: 읽은 만큼 채워지는 막대, 좋아요 */
+.progress { position: fixed; z-index: 55; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--deep), var(--sky)); transform: scaleX(var(--read, 0)); transform-origin: 0 0; pointer-events: none; }
+html:not(.motion) .progress { display: none; }
+.spark { position: fixed; z-index: 80; pointer-events: none; font-size: 20px; line-height: 1; }
+.motion .like.beat { animation: beat .55s var(--spring); }
+@keyframes beat { 30% { transform: scale(1.18); } 60% { transform: scale(.95); } }
+
+/* 7. 알림·관리 도구 */
+.motion .toast { animation: toast-in .5s var(--spring); }
+.motion .toast.out { opacity: 0; transform: translateY(14px) scale(.94); transition: opacity .25s, transform .25s; }
+.motion .staffbar { animation: toast-in .7s var(--spring) .4s both; }
+.motion .editing [data-edit] { animation: edit-on .5s var(--ease); }
+.motion .grid .ok { animation: saved .6s var(--spring); }
+.motion .w-draft { animation: drop .4s var(--ease); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(28px) scale(.88); } }
+@keyframes edit-on { from { outline-offset: 18px; outline-color: transparent; } }
+@keyframes saved { 40% { transform: scale(1.025); } }
+
+/* 8. 페이지 이동: 지원하는 브라우저에서 화면이 이어지듯 전환 */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: site-nav; }
+.post-title { view-transition-name: post-title; }
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+::view-transition-old(root) { animation: page-out .22s ease-in both; }
+::view-transition-new(root) { animation: page-in .45s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes page-out { to { opacity: 0; transform: scale(.985); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(22px); } }
+
+/* 9. 끄기: 푸터 버튼 또는 기기의 '동작 줄이기' 설정 */
+.motion-toggle { border: 0; background: none; padding: 0; color: var(--sub); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 24px; }
+html:not(.motion) *, html:not(.motion) *::before { animation: none !important; transition: none !important; }
+@media print { .motion [data-anim], .motion [data-stagger] > * { opacity: 1 !important; translate: none !important; scale: none !important; filter: none !important; } }
+.motion .quick[open] { animation: toast-in .4s var(--ease); }
+.motion .palette button { transition: transform .3s var(--spring); }
+.motion .palette button:hover { transform: scale(1.25); }
+.motion .dragging { transition: none !important; }
+.motion .bubble.new { animation: toast-in .35s var(--ease); }

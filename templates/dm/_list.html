@@ -1,0 +1,15 @@
+{% load cms_tags %}{# 왼쪽 대화 목록: threads, other(선택) #}
+<aside class="dm-list" aria-label="대화 목록">
+  <header><h1>메시지</h1><input class="input" type="search" id="dm-search" placeholder="별명이나 아이디로 찾기" aria-label="대화 상대 찾기" autocomplete="off"></header>
+  <ul class="dm-found" aria-live="polite"></ul>
+  <ul>
+    {% for t in threads %}
+    <li><a href="{% url 'dm:thread' t.user.pk %}"{% if other == t.user %} aria-current="page"{% endif %}>
+      <span class="avatar" aria-hidden="true">{{ t.user|nick|slice:":1" }}</span>
+      <b>{{ t.user|nick }}</b><small>{{ t.message.created_at|date:"n.j." }}</small>
+      <small>{% if t.message.sender_id == user.pk %}나: {% endif %}{{ t.message.body|truncatechars:40 }}</small>{% if t.unread %}<span class="badge">{{ t.unread }}</span>{% endif %}
+    </a></li>
+    {% empty %}<li class="muted" style="padding:12px 18px">아직 주고받은 메시지가 없습니다. 위에서 회원을 찾아 보세요.</li>
+    {% endfor %}
+  </ul>
+</aside>

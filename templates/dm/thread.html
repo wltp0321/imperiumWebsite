@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static cms_tags %}
+{% block title %}{{ other|nick }} - 메시지{% endblock %}
+{% block content %}
+<div class="dm in-room">{% include "dm/_list.html" %}
+  <section class="dm-room" data-id="{{ other.pk }}" data-last="{% with last=messages_|last %}{{ last.pk|default:0 }}{% endwith %}" aria-label="{{ other|nick }}님과의 대화">
+    <header>
+      <a class="back" style="margin:0" href="{% url 'dm:inbox' %}">목록</a>
+      <div><h2>{{ other|nick }}</h2>{% if other.profile.status %}<p>{{ other.profile.status }}</p>{% endif %}</div>
+      <form method="post" action="{% url 'dm:block' other.pk %}"{% if not blocked %} data-confirm="{{ other|nick }}님을 차단할까요? 서로 메시지를 보낼 수 없게 됩니다."{% endif %}>{% csrf_token %}<button class="text-btn">{% if blocked %}차단 풀기{% else %}차단{% endif %}</button></form>
+      <form method="post" action="{% url 'dm:clear' other.pk %}" data-confirm="이 대화를 내 화면에서 지울까요? 상대방 화면에는 남습니다.">{% csrf_token %}<button class="text-btn" style="color:var(--red)">대화 지우기</button></form>
+    </header>
+    <div class="dm-log" role="log" aria-label="대화 내용" tabindex="0">
+      {% if more %}<button class="btn btn-soft" type="button" data-more style="align-self:center">이전 메시지</button>{% endif %}
+      {% include "dm/_bubbles.html" %}
+    </div>
+    {% if blocked %}<p class="dm-send muted">차단한 회원입니다. 차단을 풀면 다시 메시지를 주고받을 수 있습니다.</p>
+    {% else %}<form class="dm-send"><textarea rows="1" maxlength="{{ max_length }}" placeholder="메시지 입력" aria-label="메시지 입력" required></textarea><button class="btn" type="submit">보내기</button></form>{% endif %}
+  </section>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'site/dm.js' %}?v={{ ASSET_VERSION }}"></script>{% endblock %}

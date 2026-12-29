@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'site/studio.css' %}?v={{ ASSET_VERSION }}">{% endblock %}
+{% block staffbar %}{% endblock %}
+{% block content %}
+<div class="studio">
+  <aside class="side"><nav aria-label="관리 메뉴">
+    <a href="{% url 'studio:dashboard' %}"{% if not section and not tool %} aria-current="page"{% endif %}>한눈에 보기</a>
+    {% for name, sections in groups %}
+      <h2>{{ name }}</h2>
+      {% for item in sections %}<a href="{% url 'studio:list' item.key %}"{% if section.key == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+    {% endfor %}
+      <h2>도구</h2>
+      <a href="{% url 'studio:menu' %}"{% if tool == 'menu' %} aria-current="page"{% endif %}>상단 메뉴</a>
+      <a href="{% url 'studio:history' %}"{% if tool == 'history' %} aria-current="page"{% endif %}>수정 기록</a>
+    {% if user.is_superuser %}
+      <h2>회원과 권한</h2>
+      <a href="{% url 'studio:members' %}"{% if tool == 'members' %} aria-current="page"{% endif %}>회원</a>
+      <a href="{% url 'studio:groups' %}"{% if tool == 'groups' %} aria-current="page"{% endif %}>권한 그룹</a>
+      <a href="{% url 'studio:security' %}"{% if tool == 'security' %} aria-current="page"{% endif %}>관리자 비밀번호·OTP</a>
+    {% endif %}
+  </nav></aside>
+  <div class="desk">{% block desk %}{% endblock %}</div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'site/studio.js' %}?v={{ ASSET_VERSION }}"></script>{% endblock %}

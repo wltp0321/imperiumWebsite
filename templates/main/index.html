@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static cms_tags %}
+{% block title %}IMPERIUM CREW - 임페리움 크루{% endblock %}
+
+{% block content %}
+{% if important_notice %}
+<div class="ribbon">{{ important_notice.title }} <a href="{{ important_notice.get_absolute_url }}">공지 보기</a></div>
+{% endif %}
+
+<section class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-in">
+  <h1>{% site_text "home_title" "IMPERIUM Crew" %}</h1>
+  <p>{% site_text "home_subtitle" "임페리움 크루 공식 커뮤니티 서버에 오신 것을 환영합니다!" %}</p>
+  <a class="btn" href="{% url 'about_crews' %}">{% site_text "home_button" "크루 알아보기!" %}</a>
+  </div>
+</section>
+
+{# 박스: 관리자가 추가·수정·정렬. 색과 번짐은 tile.style 의 CSS 변수로 전달 #}
+{% if tiles or user.is_staff %}
+<section class="tiles" aria-label="둘러보기" data-list="home_tile"{% if user.is_staff %} data-sort="{% url 'studio:reorder' 'tile' %}"{% endif %}>
+  {% for tile in tiles %}
+  <div class="tile tile-{{ tile.tone }}{% if tile.blue_button %} tile-blue{% endif %}{% if tile.width == 'full' %} tile-full{% endif %}{% if tile.color2 %} tile-gradient{% endif %}{% if not tile.is_published %} tile-off{% endif %}" style="{{ tile.style }}" data-id="{{ tile.pk }}" data-stagger>
+    {% if tile.image %}<img class="tile-photo" src="{{ tile.image.url }}" alt="">{% endif %}
+    {% if tile.link %}<a class="tile-cover" href="{{ tile.link }}" tabindex="-1" aria-hidden="true"{% if tile.external %} target="_blank" rel="noopener"{% endif %}></a>{% endif %}
+    {% if not tile.is_published %}<span class="tag">비공개</span>{% endif %}
+    <h2{% editable "tile" tile "title" %}>{{ tile.title }}</h2>
+    {% if tile.text or user.is_staff %}<p class="pre"{% editable "tile" tile "text" %}>{{ tile.text }}</p>{% endif %}
+    {% if tile.link %}<a class="btn" href="{{ tile.link }}"{% if tile.external %} target="_blank" rel="noopener"{% endif %}>{{ tile.button|default:"자세히 보기" }}</a>{% endif %}
+    {% include "_partials/item_tools.html" with key="tile" obj=tile name=tile.title %}
+    {% if tile.items %}{% include "main/_tile_items.html" %}{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% include "_partials/item_add.html" with key="tile" list="home_tile" label="박스 추가" center=True %}
+{% endif %}
+
+{% if features or user.is_staff %}
+<section class="section"><div class="wrap">
+  <h2 data-anim="blur">{% site_text "home_features_title" "크루 특징" %}</h2>
+  <div class="features" data-list="home_feature"{% if user.is_staff %} data-sort="{% url 'studio:reorder' 'block' %}"{% endif %}>
+    {% for block in features %}
+    <div data-anim="zoom" data-id="{{ block.pk }}">
+      <span class="emoji"{% editable "block" block "emoji" %}>{{ block.emoji }}</span>
+      <h3{% editable "block" block "title" %}>{{ block.title }}</h3>
+      <p class="pre"{% editable "block" block "text" %}>{{ block.text }}</p>
+      {% if block.url %}<p class="links"><a href="{{ block.url }}" target="_blank" rel="noopener">자세히 보기</a></p>{% endif %}
+      {% include "_partials/item_tools.html" with key="block" obj=block name=block.title %}
+    </div>
+    {% endfor %}
+  </div>
+  {% include "_partials/item_add.html" with key="block" group="home_feature" list="home_feature" label="특징 추가" %}
+</div></section>
+{% endif %}
+{% endblock %}
+{% block extra_js %}<script src="{% static 'site/blocks.js' %}?v={{ ASSET_VERSION }}"></script>{% endblock %}

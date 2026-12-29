@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}공지사항 - {{ notice.title }}{% endblock %}
+{% block description %}{{ notice|excerpt:140 }}{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:clamp(28px,5vw,56px)"><div class="wrap narrow">
+  <header class="article-head">
+    <a href="{% url 'notice:list' %}#{{ notice_type }}">{{ type_label }}</a>
+    <h1 class="post-title">{{ notice.title|default:"제목 없음" }}</h1>
+    <div class="meta">
+      <time datetime="{{ notice.created_at|date:'c' }}">{{ notice.created_at|date:"Y. n. j. H:i" }}</time>
+      {% if not notice.is_published %}<span class="tag">비공개</span>{% endif %}
+      <button class="text-btn" type="button" data-copy>주소 복사</button>
+    </div>
+  </header>
+  {% if notice.content %}<article class="prose se">{{ notice|rich }}</article>{% else %}<p class="muted">본문이 없는 공지입니다.</p>{% endif %}
+  <div class="post-foot">
+    <a href="{% url 'notice:list' %}">공지사항 목록</a>
+    {% if user.is_staff %}<div class="links edit-only">
+      <a href="{% url 'notice:edit' notice_type notice.id %}">수정</a>
+      <a class="danger" href="{% url 'notice:delete' notice_type notice.id %}">삭제</a>
+    </div>{% endif %}
+  </div>
+  {% if others %}<nav class="near" aria-label="다른 공지"><h2>다른 {{ type_label }}</h2>
+    <ul>{% for item in others %}<li><a href="{{ item.get_absolute_url }}"><span>{{ item.title|default:"제목 없음" }}</span><time>{{ item.created_at|date:"Y.m.d" }}</time></a></li>{% endfor %}</ul>
+  </nav>{% endif %}
+</div></section>
+{% endblock %}

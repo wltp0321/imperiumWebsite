@@ -1,0 +1,8 @@
+<h2>{{ title }}</h2>
+<form method="post" action="{{ request.get_full_path }}" class="form">
+  {% include "_partials/form_fields.html" %}
+  <div class="actions">
+    <button class="btn" type="submit">{% if adding %}추가{% else %}저장{% endif %}</button>
+    <button class="btn btn-soft" type="button" data-close>취소</button>
+  </div>
+</form>

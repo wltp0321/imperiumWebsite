@@ -1,0 +1,14 @@
+{% extends "cms/pages/base_page.html" %}
+{% load cms_tags %}
+{% block entries %}
+<ul class="rows">
+  {% for entry in entries %}
+  <li data-anim><article class="row-item">
+    <h2><a href="{{ entry.get_absolute_url }}">{{ entry.title }}</a>{% if not entry.is_published %} <span class="tag">비공개</span>{% endif %}</h2>
+    <time datetime="{{ entry.date|date:'c' }}">{{ entry.date|date:"Y.m.d" }}</time>
+    <p>{% if entry.summary %}{{ entry.summary }}{% else %}{{ entry|excerpt:120 }}{% endif %}</p>
+  </article></li>
+  {% empty %}<li class="empty">아직 올린 글이 없습니다.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

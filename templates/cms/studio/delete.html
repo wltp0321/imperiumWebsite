@@ -1,0 +1,11 @@
+{% extends "cms/studio/base.html" %}
+{% block title %}{{ section.label }} 삭제 - IMPERIUM CREW{% endblock %}
+{% block desk %}
+<div class="desk-head"><h1>정말 삭제하시겠습니까?</h1></div>
+<div class="quote" style="max-width:640px">{{ name }}</div>
+<p style="margin-bottom:24px">삭제한 내용은 수정 기록에서 되살릴 수 있습니다.{% if related %} 연결된 {% for label, count in related %}{{ label }} {{ count }}개{% if not forloop.last %}, {% endif %}{% endfor %}도 함께 삭제됩니다.{% endif %}</p>
+<form method="post" class="actions">{% csrf_token %}
+  <a class="btn btn-soft" href="{% url 'studio:list' section.key %}">취소</a>
+  <button class="btn btn-danger" type="submit">삭제</button>
+</form>
+{% endblock %}

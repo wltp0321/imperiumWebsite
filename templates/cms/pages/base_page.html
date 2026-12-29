@@ -1,0 +1,21 @@
+{# 새 페이지 템플릿의 공통 틀. 새 유형은 이 파일을 extends 하고 entries 블록만 채우면 됨 #}
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}{{ page.title }} - IMPERIUM CREW{% endblock %}
+{% block description %}{{ page.summary|default:page.title }}{% endblock %}
+{% block content %}
+<header class="head"><div class="wrap{% block width %}{% endblock %}" data-stagger>
+  <h1{% editable "page" page "title" %}>{{ page.title }}</h1>
+  {% if page.summary %}<p>{{ page.summary }}</p>{% endif %}
+  {% if user.is_staff %}<div class="actions">
+    {% if page.has_entries %}<a class="btn" href="{% url 'studio:create' 'entry' %}?page={{ page.pk }}&amp;next={{ request.path|urlencode }}">글 추가</a>{% endif %}
+    <a class="btn btn-soft edit-only" href="{% url 'studio:edit' 'page' page.pk %}">페이지 편집</a>
+    {% if not page.is_published %}<span class="tag">비공개: 관리자에게만 보입니다</span>{% endif %}
+  </div>{% endif %}
+</div></header>
+<section class="section"><div class="wrap{% block width2 %}{% endblock %}">
+  {% if page.content %}<div class="prose{% if page.is_html %} se{% endif %}"{% if page.has_entries %} style="margin-bottom:48px"{% endif %}>{{ page|rich }}</div>{% endif %}
+  {% block entries %}{% endblock %}
+  {% if entries.has_other_pages %}{% include "_partials/pager.html" with objects=entries %}{% endif %}
+</div></section>
+{% endblock %}

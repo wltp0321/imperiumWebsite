@@ -1,0 +1,63 @@
+{% extends "cms/studio/base.html" %}
+{% block title %}{{ section.label }} 관리 - IMPERIUM CREW{% endblock %}
+{% block desk %}
+<div class="desk-head">
+  <div>{% if section.key == 'comment' %}<a class="back" href="{% url 'studio:list' 'comment' %}">글별 댓글</a>{% endif %}
+    <h1>{{ section.label }}</h1>
+    {% if parent_obj %}<p>'{{ parent_obj }}'의 {{ section.label }}만 보고 있습니다.{% if section.key != 'comment' %} <a href="?">전체 보기</a>{% endif %}</p>{% endif %}
+    <p>칸을 눌러 고치면 바로 저장됩니다.{% if can_sort %} 손잡이를 끌면 순서가 바뀝니다.{% endif %} {{ section.help }}</p></div>
+  {% if section.can_create %}<a class="btn" href="{{ section.get_create_url }}{% if parent_id and section.key == 'entry' %}?page={{ parent_id }}{% endif %}">{% if section.key == 'page' %}새 페이지 만들기{% else %}추가{% endif %}</a>{% endif %}
+</div>
+{% if section.search %}<form class="search" role="search">
+  {% if parent_id %}<input type="hidden" name="{{ parent_param }}" value="{{ parent_id }}">{% endif %}
+  <input class="input" type="search" name="q" value="{{ query }}" aria-label="{{ section.label }} 검색" placeholder="검색">
+  <button class="btn btn-soft" type="submit">검색</button>
+</form>{% endif %}
+
+{% if rows %}
+<div class="bulkbar" data-url="{% url 'studio:bulk' section.key %}" data-warning="수정 기록에서 되살릴 수 있습니다." hidden>
+  <b aria-live="polite"></b>
+  {% if bulk_fields or notice_kinds %}
+  <select data-what aria-label="바꿀 항목">
+    {% for f in bulk_fields %}<option value="{{ f.name }}">{{ f.label }}</option>{% endfor %}
+    {% if notice_kinds %}<option value="move">공지 종류</option>{% endif %}
+  </select>
+  {% for f in bulk_fields %}<select data-values="{{ f.name }}" aria-label="{{ f.label }} 값">{% for v, label in f.choices %}<option value="{{ v }}">{{ label }}</option>{% endfor %}</select>{% endfor %}
+  {% if notice_kinds %}<select data-values="move" aria-label="옮길 공지 종류">{% for k, kind in notice_kinds.items %}<option value="{{ k }}">{{ kind.0 }}</option>{% endfor %}</select>{% endif %}
+  <button class="btn" type="button" data-apply>한꺼번에 바꾸기</button>
+  {% endif %}
+  {% if section.can_delete %}<button class="btn btn-danger" type="button" data-delete>삭제</button>{% endif %}
+  <button class="btn btn-soft" type="button" data-clear>선택 해제</button>
+</div>
+{% if section.can_delete %}<label class="check only-small" style="display:none"><input type="checkbox" data-pick-all> 모두 선택</label>{% endif %}
+<table class="grid">
+  <thead><tr>
+    {% if section.can_delete %}<th class="pick"><label class="check"><input type="checkbox" data-pick-all aria-label="모두 선택"></label></th>{% endif %}
+    {% if can_sort %}<th class="pick"><span hidden>순서</span></th>{% endif %}
+    {% for head in heads %}<th>{{ head }}</th>{% endfor %}
+    {% for title, attr in section.columns %}<th>{{ title }}</th>{% endfor %}
+    <th><span hidden>작업</span></th>
+  </tr></thead>
+  <tbody{% if can_sort %} data-sort="{% url 'studio:reorder' section.key %}"{% endif %}>
+  {% for row in rows %}
+    <tr data-id="{{ row.obj.pk }}" data-field-url="{% url 'studio:field' section.key row.obj.pk %}">
+      {% if section.can_delete %}<td class="pick"><label class="check"><input type="checkbox" data-pick value="{{ row.obj.pk }}" aria-label="{{ row.name }} 선택"></label></td>{% endif %}
+      {% if can_sort %}<td class="pick">{% include "_partials/handle.html" with name=row.name %}</td>{% endif %}
+      {% for field in row.form %}<td data-label="{{ field.label }}">{{ field }}</td>{% endfor %}
+      {% for title, value in row.cells %}<td class="read" data-label="{{ title }}">{% if value.year %}{{ value|date:"Y.m.d H:i" }}{% else %}{{ value|default_if_none:"" }}{% endif %}</td>{% endfor %}
+      <td class="do">
+        {% if section.key == 'page' and row.obj.has_entries %}<a href="{% url 'studio:list' 'entry' %}?page={{ row.obj.pk }}">글</a>{% endif %}
+        {% if row.view_url %}<a href="{{ row.view_url }}">보기</a>{% endif %}
+        <a href="{% url 'studio:history' %}?model={{ section.model_label }}&amp;id={{ row.obj.pk }}">기록</a>
+        {% if section.can_delete %}<a href="{{ row.edit_url }}">편집</a>
+        <a class="danger" href="{% url 'studio:delete' section.key row.obj.pk %}" aria-label="{{ row.name }} 삭제">삭제</a>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if objects.has_other_pages %}{% include "_partials/pager.html" %}{% endif %}
+{% else %}
+<p class="empty">{% if query %}검색 결과가 없습니다.{% else %}아직 등록된 내용이 없습니다.{% endif %}</p>
+{% endif %}
+{% endblock %}

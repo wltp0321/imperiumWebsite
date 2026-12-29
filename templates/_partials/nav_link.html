@@ -1,0 +1,1 @@
+{% url view as target %}<a href="{{ target }}"{% if target in request.path %} aria-current="page"{% endif %}>{{ label }}</a>

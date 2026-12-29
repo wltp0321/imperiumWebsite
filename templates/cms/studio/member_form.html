@@ -1,0 +1,8 @@
+{% extends "cms/studio/base.html" %}
+{% load cms_tags %}
+{% block title %}회원 편집 - {{ member.username }}{% endblock %}
+{% block desk %}
+<a class="back" href="{% url 'studio:members' %}">회원 목록</a>
+<div class="desk-head"><div><h1>{{ member|nick }}</h1><p>{{ member.date_joined|date:"Y.m.d" }} 가입</p></div></div>
+<form method="post" class="form" style="max-width:640px">{% csrf_token %}{% include "_partials/form_fields.html" %}<div class="actions"><button class="btn" type="submit">저장</button><a class="btn btn-soft" href="{% url 'studio:members' %}">취소</a></div></form>
+{% endblock %}

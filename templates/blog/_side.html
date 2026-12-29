@@ -1,0 +1,10 @@
+{# 블로그 왼쪽: 카테고리, 검색 #}
+<aside class="blog-side" aria-label="블로그 메뉴">
+  <h2>카테고리</h2>
+  <ul>
+    <li><a href="{% url 'blog:post_list' %}"{% if listing and not category %} aria-current="page"{% endif %}>전체보기 <span>{{ total }}</span></a></li>
+    {% for item, count in categories %}<li><a href="{% url 'blog:post_list' %}?category={{ item.pk }}"{% if category == item or post.category == item %} aria-current="page"{% endif %}>{{ item.name }} <span>{{ count }}</span></a></li>{% endfor %}
+  </ul>
+  <form action="{% url 'blog:post_list' %}" role="search"><input class="input" type="search" name="q" value="{{ query }}" placeholder="글 검색" aria-label="블로그 글 검색"></form>
+  {% if user.is_staff %}<p><a href="{% url 'blog:post_create' %}">글쓰기</a></p><p class="edit-only"><a href="{% url 'studio:list' 'category' %}">카테고리 관리</a></p>{% endif %}
+</aside>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load cms_tags %}
+{% block title %}{{ user.username }} - 회원 정보 | IMPERIUM CREW{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap narrow">
+  <h1 class="section-title">{{ user|nick }} 님의 정보</h1>
+  <dl class="spec spec-text">
+    <div data-anim><dt>별명</dt><dd>{{ user.profile.nickname|default:"정하지 않음" }}</dd></div>
+    <div data-anim><dt>상태 메시지</dt><dd>{{ user.profile.status|default:"없음" }}</dd></div>
+    <div data-anim><dt>아이디</dt><dd>{{ user.username }}</dd></div>
+    <div data-anim><dt>이메일</dt><dd>{{ user.email|default:"등록되지 않음" }}</dd></div>
+  </dl>
+  <form action="{% url 'account:logout' %}" method="POST" class="actions" style="margin-top:16px">{% csrf_token %}
+    <a class="btn" href="{% url 'account:edit' %}">회원 수정</a>
+    <a class="btn btn-soft" href="{% url 'dm:inbox' %}">메시지</a>
+    <button type="submit" class="btn btn-soft">로그아웃</button>
+  </form>
+</div></section>
+{% endblock %}

@@ -1,0 +1,4 @@
+{# 모든 폼이 같이 쓰는 입력칸. 사용: {% include "_partials/form_fields.html" with form=form %} #}
+{% if form.non_field_errors %}<div class="errors" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}
+{% for field in form.visible_fields %}{% include "_partials/field.html" %}{% endfor %}

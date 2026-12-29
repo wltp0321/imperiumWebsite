@@ -1,0 +1,5 @@
+{# 이전 글·다음 글: older, newer #}
+{% if older or newer %}<div class="turn">
+  {% if older %}<a href="{{ older.get_absolute_url }}"><small>이전 글</small>{{ older.title }}</a>{% endif %}
+  {% if newer %}<a class="next" href="{{ newer.get_absolute_url }}"><small>다음 글</small>{{ newer.title }}</a>{% endif %}
+</div>{% endif %}

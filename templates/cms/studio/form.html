@@ -1,0 +1,17 @@
+{% extends "cms/studio/base.html" %}
+{% load static %}
+{% block title %}{{ section.label }} {% if obj %}편집{% else %}추가{% endif %} - IMPERIUM CREW{% endblock %}
+{% block desk %}
+<a class="back" href="{% url 'studio:list' section.key %}">{{ section.label }} 목록</a>
+<div class="desk-head"><h1>{{ section.label }} {% if obj %}편집{% else %}추가{% endif %}</h1></div>
+<form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  {% include "_partials/form_fields.html" %}
+  <div class="actions">
+    <button class="btn" type="submit">저장</button>
+    <a class="btn btn-soft" href="{% if next %}{{ next }}{% else %}{% url 'studio:list' section.key %}{% endif %}">취소</a>
+  </div>
+</form>
+{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'site/writer.css' %}?v={{ ASSET_VERSION }}">{% endblock %}
+{% block extra_js %}{{ block.super }}<script src="{% static 'site/writer.js' %}?v={{ ASSET_VERSION }}"></script>{% endblock %}
