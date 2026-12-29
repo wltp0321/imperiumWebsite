@@ -1,138 +1,167 @@
+# IMPERIUM Crew 웹사이트 | IMPERIUM Crew Website
 
-# IMPERIUM SERVER 웹 v2 | IMPERIUM SERVER Website v2
+임페리움 크루의 공식 커뮤니티 사이트입니다. 크루 소개, 블로그, 작업 로그, 프로젝트, 공지를 보여 주고, 관리자는 코드를 고치지 않고 사이트에서 바로 내용을 바꿀 수 있습니다.  
+Official community site of the IMPERIUM Crew. Admins can edit almost everything directly on the site, without touching code.
 
-⚡ **IMPERIUM SERVER v2**는 마인크래프트 유저들을 위한 최신 공식 커뮤니티 및 서버 소개 웹사이트입니다.  
-This is the **v2 version** of the official community and server introduction website for Minecraft players.
-
-v2에서는 기존 웹사이트 기능을 모두 포함하면서, **향상된 UI/UX, 반응형 디자인, 관리자 기능 강화, 프로젝트 & 팀원 소개 페이지**를 새롭게 제공합니다.  
-Version 2 includes all previous features plus **enhanced UI/UX, responsive design, improved admin functionalities, and new project & crew introduction pages**.
-
----
-
-## 🚀 프로젝트 개요 | Project Overview
-
-**IMPERIUM SERVER v2**는 Django 기반으로 구축된 최신 서버 웹입니다.  
-서버 콘텐츠와 커뮤니티 정보를 효율적으로 관리하고 전달하는 것을 목표로 합니다.  
-IMPERIUM SERVER v2 is a Django-powered web project, designed to efficiently manage and deliver server content and community information.
+- 사이트 | Site: https://wltp.kr
+- 이전 버전 | Previous version: [wltp_website_v2](https://github.com/wltp0321/wltp_website_v2)
 
 ---
 
-## 🔧 주요 기능 | Key Features
+## 주요 기능 | Features
 
-- 📢 **서버 소개 및 공지사항 게시**  
-  Server introduction and announcements
+### 방문자·회원 | Visitors and members
 
-- 🛠️ **관리자 전용 CRUD 시스템 (공지/프로젝트/팀원)**  
-  Admin-only CRUD system for notices, projects, and crew members
+- **블로그**: 카테고리, 태그, 검색, 목록·앨범 보기, 댓글·답글, 좋아요
+- **작업 로그 / 비하인드**: 작업 과정을 날짜순으로 기록하고 프로젝트와 연결
+- **크루 소개, 팀원, 프로젝트, 공지사항**: 모든 공지에 상세 페이지 제공
+- **회원**: 이메일 인증 가입, 사이트에서 쓰는 별명과 상태 메시지
+- **메시지(DM)**: 회원끼리 대화, 읽음 표시, 차단
+- **반응형 화면**: 휴대폰부터 넓은 모니터까지 지원. 움직임은 사이트 아래쪽에서 끌 수 있음
 
-- 📱 **완전 반응형 디자인 (모바일/PC 대응)**  
-  Fully responsive design for mobile and desktop
+### 관리자 | Admins
 
-- 🔐 **reCAPTCHA v3 기반 스팸 방지 기능 (테스트되지 않음)**  
-  Spam protection using Google reCAPTCHA v3 (Not tested)
+- **수정 모드**: 사이트 화면에서 글자를 눌러 고치고, 항목을 끌어서 순서 변경
+- **메인 박스**: 색, 호버 색, 번짐 정도, 연결할 곳을 미리 보면서 설정
+- **글 편집기**: 보이는 그대로 쓰는 편집기. 사진, 유튜브 동영상, 표, 인용구, 임시 저장
+- **관리 화면** `/manage/`: 표에서 바로 수정, 체크박스로 일괄 변경·삭제, 새 페이지 만들기
+- **상단 메뉴**: 순서와 폴더 설정
+- **수정 기록**: 변경 내용을 1년 동안 보관하고 이전 값으로 되돌리기
+- **회원·권한 잠금**: 별도의 관리자 비밀번호나 OTP로 한 번 더 확인
 
 ---
 
-## ⚙️ 기술 스택 | Tech Stack
+## 기술 스택 | Tech Stack
 
 | 항목 | 내용 |
 |------|------|
-| 백엔드 / Backend | Django (Python) |
-| 프론트엔드 / Frontend | HTML (Django Templates), CSS·JavaScript (빌드·CDN 없음) |
-| 서버 / Server | Hypercorn (ASGI) |
+| 백엔드 / Backend | Python 3.12 이상, Django 6.0 |
+| 프론트엔드 / Frontend | Django 템플릿, CSS·JavaScript (프레임워크와 빌드 과정 없음) |
+| 서버 / Server | Hypercorn (ASGI), WhiteNoise |
 | 데이터베이스 / Database | SQLite |
-| 배포 / Deployment | Linux 서버 (Self-hosted) |
-| 보안 / Security | Google reCAPTCHA v3 |
+| 메일 / Email | Resend (SMTP) |
+
+회원가입 화면에서 Google reCAPTCHA v3 토큰을 받지만, 서버에서 검증하는 기능은 아직 없습니다.
 
 ---
 
-## 📂 프로젝트 구조 | Project Structure
+## 설치 | Getting Started
 
+```bash
+git clone https://github.com/wltp0321/imperiumWebsite.git
+cd imperiumWebsite
+python3 -m venv venv
+venv/bin/pip install -r requestment.txt
 ```
 
-wltp_website_v2/
-├─ venv/                             # 가상 환경 설정 폴더
-├─ about_crew/                       # 크루 소개 앱
-├─ about_crewones/                   # 팀원 소개 앱
-├─ about_crewones_settings           # (사용 안 함) 옛 팀원의 세팅 테이블을 지우는 마이그레이션만 남아 있음
-├─ worklog/                          # 작업 로그·비하인드 앱
-├─ dm/                               # 회원 간 메시지 앱
-├─ account/                          # 사용자 계정 관리 서비스
-├─ notice/                           # 공지사항 앱
-├─ projects/                         # 프로젝트 앱
-├─ config/                           # Django 프로젝트 설정
-├─ main/                             # 메인 앱 (홈, 네비게이션 등)
-├─ blog/                             # 블로그 앱
-├─ cms/                              # 관리 화면(/manage/), 사이트 문구, 새 페이지
-├─ projects/                         # 프로젝트 소개 앱
-├─ about_crewones/                   # 팀원 소개 앱
-├─ media/                            # 이미지 등 미디어 정적 파일
-├─ static/                           # 정적 파일 (CSS, JS)
-├─ templates/                        # HTML 템플릿
-├─ .gitignore
-├─ README.md
-├─ secrets.json
-├─ start.sh
-├─ testmode.sh
+프로젝트 폴더에 `secrets.json` 을 만듭니다. 이 파일은 저장소에 올리지 않습니다.
+
+```json
+{
+  "SECRET_KEY": "아래 명령으로 만든 값",
+  "CAPTCHA_PUBLIC_KEY": "reCAPTCHA 사이트 키",
+  "CAPTCHA_PRIVATE_KEY": "reCAPTCHA 비밀 키",
+  "SMTP_KEY": "Resend API 키"
+}
+```
+
+```bash
+# SECRET_KEY 만들기
+venv/bin/python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"
+
+# DB와 최고 관리자 계정 만들기
+venv/bin/python manage.py migrate
+venv/bin/python manage.py createsuperuser
+
+# 접속할 주소 등록 (없으면 로그인 화면이 열리지 않음)
+venv/bin/python manage.py shell -c "from django.contrib.sites.models import Site; Site.objects.get_or_create(domain='127.0.0.1:18080', defaults={'name': 'IMPERIUM Crew'})"
+
+# 실행
+venv/bin/python manage.py runserver 127.0.0.1:18080
+```
+
+- 다른 주소로 접속한다면 `domain` 을 그 주소로 바꿔 등록합니다. 예: `wltp.kr`
+- 가입 인증 메일의 링크 주소는 `config/settings.py` 의 `SITE_URL` 입니다.
+- 회원 관리를 쓰려면 로그인한 뒤 `/manage/security/` 에서 관리자 비밀번호나 OTP를 먼저 만듭니다.
+
+### 서버에서 실행 | Production
+
+`start.sh` 가 Hypercorn을 `127.0.0.1:8000` 에 띄웁니다. 파일 안의 경로를 실제 설치 폴더에 맞게 고쳐서 사용하세요.
+
+---
+
+## 업데이트 | Updating
+
+```bash
+cp db.sqlite3 db.backup.sqlite3           # 1. DB 백업
+git pull                                  # 2. 새 코드 받기
+venv/bin/pip install -r requestment.txt   # 3. 패키지 설치
+venv/bin/python manage.py migrate         # 4. DB 구조 변경
+venv/bin/python manage.py test            # 5. 확인 후 서버 재시작
+```
+
+`wltp_website_v2` 에서 옮겨 온다면 기존 `db.sqlite3`, `media/`, `secrets.json` 을 새 폴더에 복사한 뒤 3번부터 실행합니다. 더 쓰지 않는 표(플레이어, 팀원의 세팅 등)는 `migrate` 할 때 삭제되며, 들어 있던 내용은 먼저 `backup/` 에 저장됩니다.
+
+---
+
+## 관리 방법 | Content Management
+
+관리자(staff)로 로그인하면 사용할 수 있고, 변경한 내용은 사이트에 바로 반영됩니다.
+
+- **수정 모드**: 사이트 오른쪽 아래 버튼을 눌러야 항목의 이동·수정·삭제·추가 버튼이 나옵니다. "수정 끝내기"를 누르면 꺼집니다.
+- **순서 바꾸기**: 점 여섯 개 손잡이를 끕니다. 손잡이에서 방향키를 눌러도 됩니다.
+- **댓글**: `/manage/comment/` 에서 블로그 글마다 모아 봅니다.
+- **상단 메뉴**: `/manage/menu/` 에서 순서, 폴더, 이름, 표시 여부를 바꿉니다.
+- **수정 기록**: `/manage/history/` 에서 이전 값과 비교해 칸별로 되돌리거나 삭제한 항목을 되살립니다. 메시지와 비밀번호는 기록하지 않습니다.
+- **회원과 권한**: `/manage/members/` 는 최고 관리자(superuser)만 열 수 있습니다. `/admin/` 의 회원 화면도 같은 잠금을 씁니다.
+
+```bash
+venv/bin/python manage.py unused_tables                  # 코드에서 쓰지 않는 DB 표 보기
+venv/bin/python manage.py unused_tables --delete         # backup/ 에 저장한 뒤 삭제
+venv/bin/python manage.py reset_admin_security <아이디>   # 관리자 비밀번호·OTP를 잊었을 때 초기화
+```
+
+---
+
+## 프로젝트 구조 | Project Structure
+
+```
+imperiumWebsite/
+├─ config/                   # Django 설정, 전체 주소
+├─ main/                     # 메인 화면
+├─ about_crew/               # 크루 소개
+├─ about_crewones/           # 팀원
+├─ worklog/                  # 작업 로그·비하인드
+├─ blog/                     # 블로그, 댓글
+├─ projects/                 # 프로젝트
+├─ notice/                   # 공지사항
+├─ account/                  # 회원가입, 로그인, 별명·상태 메시지
+├─ dm/                       # 회원 간 메시지
+├─ cms/                      # 관리 화면, 새 페이지, 메인 박스, 메뉴, 수정 기록, 회원 잠금
+├─ about_crewones_settings/  # 옛 '팀원의 세팅' 표를 지우는 마이그레이션만 남아 있음
+├─ templates/                # HTML
+├─ static/                   # CSS, JavaScript, 이미지
+├─ requestment.txt           # 설치할 패키지
+├─ start.sh                  # 서버 실행
+├─ testmode.sh               # 테스트 실행
 └─ manage.py
-
 ```
+
+`secrets.json`, `db.sqlite3`, `media/`(업로드한 파일), `backup/` 은 서버에만 두고 저장소에는 올리지 않습니다.
 
 ---
 
-## 📫 문의 및 기여 | Contact & Contribution
+## 코드로 확장하기 | Extending
 
-오류 제보, 제안, 또는 기여는 GitHub 이슈 또는 Pull Request로 환영합니다.  
-Bug reports, suggestions, or contributions are welcome via GitHub Issues or Pull Requests.
-
-- GitHub: [https://github.com/wltp0321/wltp_website_v2](https://github.com/wltp0321/wltp_website_v2)
-
----
-
-## 📌 참고 | Notes
-
-- 이 프로젝트는 **v2 버전** 기준으로 Django 5.2.3 이상에서 개발되었습니다.
-- 스타일은 `static/site/site.css` 하나에 모여 있고, 색·간격은 파일 맨 위 토큰에서 바꿉니다.
-- 관리자(staff) 권한을 통해 **프로젝트/공지/팀원 CRUD 기능**을 사용할 수 있습니다.
-
-
-2026-06-21 : 웹훅을 추가하였습니다
+- **새 페이지 유형**: `templates/cms/pages/` 에 HTML을 만들고 `cms/page_templates.py` 에 한 항목을 추가합니다.
+- **관리 화면에 데이터 추가**: `cms/registry.py` 의 `GROUPS` 에 `Section` 을 하나 추가합니다. 수정 기록도 남기려면 `cms/history.py` 의 `TRACKED` 에 추가합니다.
+- **디자인**: 색과 간격은 `static/site/site.css` 맨 위에서 바꿉니다.
+- **등장 애니메이션**: HTML 요소에 `data-anim`, `data-anim="zoom"`, `data-anim="blur"` 중 하나를 붙입니다. 세부 조정은 `static/site/motion.css` 에서 합니다.
+- **CSS·JavaScript를 고친 뒤**: `cms/context_processors.py` 의 `ASSET_VERSION` 을 올려야 방문자에게 새 파일이 보입니다.
 
 ---
 
-## 🛠️ 콘텐츠 관리 | Content Management
+## 문의 | Contact
 
-관리자(staff)로 로그인하면 사용할 수 있습니다. 모든 변경은 다음 화면 요청부터 바로 반영됩니다.
-
-- **수정 모드**: 사이트 오른쪽 아래 버튼을 눌러야 항목의 이동·수정·삭제·추가 버튼이 나오고, 점선 안의 글자를 바로 고칠 수 있습니다. "수정 끝내기"를 누르면 꺼집니다.
-- **순서 바꾸기**: 팀원, 프로젝트, 메인 박스, 크루 특징의 점 여섯 개 손잡이를 끕니다. 손잡이에서 방향키를 눌러도 됩니다.
-- **메인 박스**: 메인 화면의 "박스 추가". 이동할 곳, 배경색, 호버 색, 번짐 정도를 미리 보면서 정합니다.
-- **글쓰기**: 블로그, 작업 로그, 공지가 같은 편집기(`static/site/writer.js`)를 씁니다. 저장할 때 `cms/richtext.py` 가 위험한 HTML을 지웁니다.
-- **관리 화면** `/manage/`: 표에서 바로 고치고, 체크박스로 골라 한꺼번에 바꾸거나 지웁니다. 댓글은 글마다 모아 봅니다.
-- **상단 메뉴** `/manage/menu/`: 순서, 폴더, 이름, 표시 여부.
-- **수정 기록** `/manage/history/`: 1년 동안 보관. 이전 값과 비교하고 칸별로 되돌리거나 삭제한 항목을 되살립니다. 메시지와 비밀번호는 기록하지 않습니다.
-- **회원과 권한** `/manage/members/`: 최고 관리자(superuser)가 관리자 비밀번호나 OTP로 한 번 더 확인해야 열립니다. `/admin/` 의 회원 화면도 같은 잠금을 씁니다.
-
-관리 명령:
-
-```bash
-python manage.py unused_tables                    # 코드에서 쓰지 않는 DB 테이블 보기
-python manage.py unused_tables --delete           # backup/ 에 저장한 뒤 삭제
-python manage.py reset_admin_security <아이디>     # 관리자 비밀번호·OTP를 잊었을 때 초기화
-```
-
-코드로 확장하는 방법:
-
-- 새 페이지 유형: `templates/cms/pages/` 에 HTML을 만들고 `cms/page_templates.py` 에 한 항목 추가
-- 등장 애니메이션: HTML 요소에 `data-anim`(또는 `data-anim="zoom"`, `data-anim="blur"`)만 붙이면 됨. 세부 조정은 `static/site/motion.css`
-- 새 모델을 관리 화면에 추가: `cms/registry.py` 의 `GROUPS` 에 `Section` 하나 추가
-- CSS/JS를 고친 뒤: `cms/context_processors.py` 의 `ASSET_VERSION` 을 올려 브라우저 캐시 갱신
-
-### 업데이트 적용
-
-```bash
-cp db.sqlite3 db.backup.sqlite3        # 1. DB 백업
-venv/bin/pip install -r requestment.txt # 2. 새 패키지(segno: OTP용 QR) 설치
-venv/bin/python manage.py migrate       # 3. 테이블 추가·정리 (지우는 내용은 backup/ 에 저장)
-venv/bin/python manage.py test          # 4. 확인 후 서버 재시작
-```
+오류 제보와 제안은 [GitHub 이슈](https://github.com/wltp0321/imperiumWebsite/issues)로 남겨 주세요.  
+Bug reports and suggestions are welcome via [GitHub Issues](https://github.com/wltp0321/imperiumWebsite/issues).

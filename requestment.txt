@@ -12,7 +12,7 @@ idna==3.11
 Markdown==3.10
 Pygments==2.21.1
 pillow==12.0.0
-pymdown-extensions==14.0.1
+pymdown-extensions==10.17.2
 PyYAML==6.0.5
 segno==1.6.6
 requests==2.32.5
